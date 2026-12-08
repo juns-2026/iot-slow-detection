@@ -1,0 +1,13 @@
+
+# 原始数据和抓包切片
+/data/
+*.pcap
+*.pcapng
+
+# 可由脚本重新生成的逐流数据库
+*.sqlite
+*.sqlite-*
+
+# Python 缓存
+__pycache__/
+*.pyc

@@ -1,0 +1,22 @@
+训练：Merged01–03
+六类共 490,871 行，其中无效 IAT 0 行
+测试：Merged04–05
+六类共 323,303 行，其中无效 IAT 0 行
+训练有效行数：{'BENIGN': 50678, 'DDOS-SLOWLORIS': 1052, 'DICTIONARYBRUTEFORCE': 603, 'RECON-PORTSCAN': 3777, 'DDOS-SYN_FLOOD': 186790, 'DDOS-UDP_FLOOD': 247971}
+测试有效行数：{'BENIGN': 33284, 'DDOS-SLOWLORIS': 705, 'DICTIONARYBRUTEFORCE': 407, 'RECON-PORTSCAN': 2446, 'DDOS-SYN_FLOOD': 122837, 'DDOS-UDP_FLOOD': 163624}
+
+总体准确率：53.64%
+平衡准确率：39.52%
+                      precision    recall  f1-score   support
+
+              BENIGN     0.9163    0.3424    0.4985     33284
+      DDOS-SLOWLORIS     0.0270    0.5532    0.0516       705
+DICTIONARYBRUTEFORCE     0.0160    0.4889    0.0310       407
+      RECON-PORTSCAN     0.0000    0.0000    0.0000      2446
+      DDOS-SYN_FLOOD     0.7500    0.0000    0.0000    122837
+      DDOS-UDP_FLOOD     0.5684    0.9865    0.7212    163624
+
+            accuracy                         0.5364    323303
+           macro avg     0.3796    0.3952    0.2170    323303
+        weighted avg     0.6670    0.5364    0.4165    323303
+
