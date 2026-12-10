@@ -1,0 +1,11 @@
+source_pcap,split,start_utc,end_utc,role,raw_frames,reviewed_directional_flows
+BenignTraffic.pcap,train,2022-10-07T17:15:00+00:00,2022-10-08T00:10:00+00:00,fit,2696585,188758
+BenignTraffic.pcap,test,2022-10-08T00:15:00+00:00,2022-10-08T02:35:00+00:00,score,902086,32565
+DDoS-SlowLoris.pcap,test,2022-11-03T20:50:00+00:00,2022-11-03T21:25:00+00:00,score,434760,22965
+DDoS-SlowLoris.pcap,test,2022-11-04T13:10:00+00:00,2022-11-04T13:25:00+00:00,score,188355,1050
+DictionaryBruteForce.pcap,test,2022-10-17T14:55:00+00:00,2022-10-17T15:05:00+00:00,score,10405,567
+Recon-PortScan.pcap,test,2022-09-27T15:20:00+00:00,2022-09-27T15:30:00+00:00,score,39123,5193
+Recon-PortScan.pcap,test,2022-09-27T16:45:00+00:00,2022-09-27T16:50:00+00:00,score,18617,2279
+Recon-PortScan.pcap,test,2022-09-27T17:00:00+00:00,2022-09-27T17:20:00+00:00,score,84000,10652
+DDoS-SYN_Flood.pcap,test,2022-08-29T12:25:00+00:00,2022-08-29T12:35:00+00:00,score,2901590,393518
+DDoS-UDP_Flood.pcap,test,2022-08-31T14:20:00+00:00,2022-08-31T14:35:00+00:00,score,9144890,9138

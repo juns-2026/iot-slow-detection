@@ -1,0 +1,20 @@
+开始转换 benign_train_10s.pcap
+1333 packets read, 0 packets not written to CSV
+finish the file results/horuseye/pilot/benign_train_10s_decoded.csv
+benign_train_10s | 包级记录 1,333 | 提取输入 1,279 | 突发 191 | 突发内包数 1,194 | 未计入突发 85
+ udp_tcp  pk_num  sum_len
+       1      15    36934
+       1      15     1770
+       1      15    23407
+       1      15    24433
+       1      15    11521
+开始转换 slowloris_test_10s.pcap
+5983 packets read, 0 packets not written to CSV
+finish the file results/horuseye/pilot/slowloris_test_10s_decoded.csv
+slowloris_test_10s | 包级记录 5,983 | 提取输入 5,927 | 突发 979 | 突发内包数 5,831 | 未计入突发 96
+ udp_tcp  pk_num  sum_len
+       1      15    24433
+       1      15      780
+       1      15    15449
+       1      15    26844
+       1      15    15260

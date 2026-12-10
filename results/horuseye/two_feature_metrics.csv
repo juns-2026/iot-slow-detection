@@ -1,0 +1,7 @@
+source_pcap,metric,scored_bursts,alarmed_bursts,non_alarmed_bursts,unassigned_bursts,rate
+BenignTraffic.pcap,正常误报率,108965,20340,88625,0,0.18666544303216628
+DDoS-SlowLoris.pcap,候选告警率,51863,45432,6431,56917,0.876000231378825
+DictionaryBruteForce.pcap,候选告警率,569,565,4,1055,0.9929701230228472
+Recon-PortScan.pcap,候选告警率,18124,18124,0,15372,1.0
+DDoS-SYN_Flood.pcap,候选告警率,1542862,1542862,0,6400,1.0
+DDoS-UDP_Flood.pcap,候选告警率,573552,573536,16,7438,0.9999721036627891

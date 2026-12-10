@@ -1,0 +1,71 @@
+benign_train_10s | 191 个突发逐条通过 | 85 个边界跳过包
+benign_test_10s | 212 个突发逐条通过 | 127 个边界跳过包
+slowloris_test_10s | 979 个突发逐条通过 | 96 个边界跳过包
+BenignTraffic.pcap | 已扫描 1,000,000 帧
+BenignTraffic.pcap | 已扫描 2,000,000 帧
+BenignTraffic.pcap | 已扫描 3,000,000 帧
+第 1 段 | BenignTraffic.pcap | fit | 原始 2,696,585 帧 | 突发 385,952 | 候选 0 | 未归属 0 | 边界跳过 290,520 包
+第 2 段 | BenignTraffic.pcap | score | 原始 902,086 帧 | 突发 108,965 | 候选 0 | 未归属 0 | 边界跳过 92,156 包
+DDoS-SlowLoris.pcap | 已扫描 1,000,000 帧
+DDoS-SlowLoris.pcap | 已扫描 2,000,000 帧
+第 3 段 | DDoS-SlowLoris.pcap | score | 原始 434,760 帧 | 突发 53,084 | 候选 25,826 | 未归属 27,258 | 边界跳过 27,875 包
+第 4 段 | DDoS-SlowLoris.pcap | score | 原始 188,355 帧 | 突发 55,696 | 候选 26,037 | 未归属 29,659 | 边界跳过 52,930 包
+第 5 段 | DictionaryBruteForce.pcap | score | 原始 10,405 帧 | 突发 1,624 | 候选 569 | 未归属 1,055 | 边界跳过 765 包
+第 6 段 | Recon-PortScan.pcap | score | 原始 39,123 帧 | 突发 9,152 | 候选 5,193 | 未归属 3,959 | 边界跳过 2,496 包
+第 7 段 | Recon-PortScan.pcap | score | 原始 18,617 帧 | 突发 4,338 | 候选 2,279 | 未归属 2,059 | 边界跳过 1,177 包
+第 8 段 | Recon-PortScan.pcap | score | 原始 84,000 帧 | 突发 20,006 | 候选 10,652 | 未归属 9,354 | 边界跳过 5,848 包
+DDoS-SYN_Flood.pcap | 已扫描 1,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 2,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 3,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 4,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 5,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 6,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 7,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 8,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 9,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 10,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 11,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 12,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 13,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 14,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 15,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 16,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 17,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 18,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 19,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 20,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 21,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 22,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 23,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 24,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 25,000,000 帧
+DDoS-SYN_Flood.pcap | 已扫描 26,000,000 帧
+第 9 段 | DDoS-SYN_Flood.pcap | score | 原始 2,901,590 帧 | 突发 1,549,262 | 候选 1,542,862 | 未归属 6,400 | 边界跳过 1,328,081 包
+DDoS-UDP_Flood.pcap | 已扫描 1,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 2,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 3,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 4,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 5,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 6,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 7,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 8,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 9,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 10,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 11,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 12,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 13,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 14,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 15,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 16,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 17,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 18,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 19,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 20,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 21,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 22,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 23,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 24,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 25,000,000 帧
+DDoS-UDP_Flood.pcap | 已扫描 26,000,000 帧
+第 10 段 | DDoS-UDP_Flood.pcap | score | 原始 9,144,890 帧 | 突发 580,990 | 候选 573,552 | 未归属 7,438 | 边界跳过 568,683 包
+全部分段突发表已生成：results/horuseye/batch

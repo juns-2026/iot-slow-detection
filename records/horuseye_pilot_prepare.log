@@ -1,0 +1,6 @@
+benign_train_10s.pcap | 2022-10-07T17:15:00 至 2022-10-07T17:15:10 UTC
+File name:           results/horuseye/pilot/benign_train_10s.pcap
+Number of packets:   1,333
+slowloris_test_10s.pcap | 2022-11-03T20:51:01 至 2022-11-03T20:51:11 UTC
+File name:           results/horuseye/pilot/slowloris_test_10s.pcap
+Number of packets:   5,983

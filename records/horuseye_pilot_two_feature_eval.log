@@ -1,0 +1,42 @@
+File name:           results/horuseye/pilot/benign_test_10s.pcap
+Number of packets:   2,078
+开始转换 benign_train_10s.pcap
+1333 packets read, 0 packets not written to CSV
+finish the file results/horuseye/pilot/benign_train_10s_decoded.csv
+benign_train_10s | 包级记录 1,333 | 提取输入 1,279 | 突发 191 | 突发内包数 1,194 | 未计入突发 85
+ udp_tcp  pk_num  sum_len
+       1      15    36934
+       1      15     1770
+       1      15    23407
+       1      15    24433
+       1      15    11521
+开始转换 benign_test_10s.pcap
+2078 packets read, 0 packets not written to CSV
+finish the file results/horuseye/pilot/benign_test_10s_decoded.csv
+benign_test_10s | 包级记录 2,078 | 提取输入 2,033 | 突发 212 | 突发内包数 1,906 | 未计入突发 127
+ udp_tcp  pk_num  sum_len
+       1      15    13681
+       1      15     1500
+       1      15    21468
+       1      15    23948
+       1      15    10916
+开始转换 slowloris_test_10s.pcap
+5983 packets read, 0 packets not written to CSV
+finish the file results/horuseye/pilot/slowloris_test_10s_decoded.csv
+slowloris_test_10s | 包级记录 5,983 | 提取输入 5,927 | 突发 979 | 突发内包数 5,831 | 未计入突发 96
+ udp_tcp  pk_num  sum_len
+       1      15    24433
+       1      15      780
+       1      15    15449
+       1      15    26844
+       1      15    15260
+benign_train_10s | 逐突发核对通过 191 个 | 边界跳过 85 包
+  正常训练突发 | 191 个
+slowloris_test_10s | 逐突发核对通过 979 个 | 边界跳过 96 包
+  无成员命中审核候选方向 | 155 个
+  审核候选与其他方向混合 | 819 个
+  成员全是审核候选方向 | 5 个
+协议编码 0 | 正常训练突发 96
+协议编码 1 | 正常训练突发 95
+正常测试误报 | 88/212 | 41.51%
+SlowLoris 候选告警 | 312/824 | 37.86%

@@ -1,0 +1,138 @@
+
+--- 官方第一阶段：模型、端口分支和白名单 ---
+5:from sklearn.ensemble import IsolationForest
+6:from sklearn.metrics import classification_report,accuracy_score
+10:def transfer_rule_port(clf, path):
+31:    Feature_domain_label = clf.predict(Feature_domain)
+38:def transfer_rule2(clf, path):
+65:    Feature_domain_label = clf.predict(Feature_domain)
+144:def train(device_name, feature_set, df_normal_train, df_normal_eval, df_attack_eval):
+145:    # if 'server_port' in feature_set:
+146:    #     df_normal_train = add_server_port(df_normal_train, open_source=True)
+147:    #     df_attack_eval = add_server_port(df_attack_eval, open_source=False)
+149:    feature_set_port = ['port_' + str(15 - i) for i in range(16)]
+167:    port_contamination = 0.05
+169:    iforest_record = pd.DataFrame(columns=['contamination_port','contamination', 'm_samples', 'num_estimators', 'anomaly_recall',
+171:    for contamination_p in [0.05]:
+174:                for contamination in [0.15]:
+175:                    clf_udp = IsolationForest(n_estimators=num_estimators, max_samples=m_samples, random_state=114514,
+176:                                            contamination=contamination,n_jobs=8)
+177:                    clf_tcp = IsolationForest(n_estimators=num_estimators, max_samples=m_samples, random_state=114514,
+178:                                            contamination=contamination,n_jobs=8)
+179:                    clf_tcp_port = IsolationForest(n_estimators=num_estimators, max_samples=m_samples, random_state=114514,
+180:                                            contamination=contamination_p, n_jobs=8)
+181:                    clf_udp_port = IsolationForest(n_estimators=num_estimators, max_samples=m_samples, random_state=114514,
+182:                                                contamination=contamination_p, n_jobs=8)
+184:                    if len(feature_set) == 1:
+185:                        # print(udp_x_train[feature_set])
+186:                        clf_udp.fit(udp_x_train[feature_set].values.reshape(-1, 1))
+187:                        clf_tcp.fit(tcp_x_train[feature_set].values.reshape(-1, 1))
+188:                        y_pred_eval_udp = clf_udp.predict(udp_x_eval[feature_set].values.reshape(-1, 1))
+189:                        y_pred_eval_tcp = clf_tcp.predict(tcp_x_eval[feature_set].values.reshape(-1, 1))
+191:                        clf_udp.fit(udp_x_train[feature_set])
+192:                        clf_tcp.fit(tcp_x_train[feature_set])
+193:                        y_pred_eval_udp = clf_udp.predict(udp_x_eval[feature_set])
+194:                        y_pred_eval_tcp = clf_tcp.predict(tcp_x_eval[feature_set])
+195:                        clf_udp_port.fit(udp_x_train[feature_set_port])
+196:                        clf_tcp_port.fit(tcp_x_train[feature_set_port])
+198:                        y_pred_eval_udp_port = clf_udp_port.predict(udp_x_eval[feature_set_port])
+199:                        y_pred_eval_tcp_port = clf_tcp_port.predict(tcp_x_eval[feature_set_port])
+200:                    # y_pred_eval = np.concatenate((y_pred_eval_udp , y_pred_eval_tcp ))
+201:                    y_pred_eval = np.concatenate((y_pred_eval_udp | y_pred_eval_udp_port, y_pred_eval_tcp | y_pred_eval_tcp_port))
+205:                    print("n_estimators:{:},m_samples:{:},contamination:{:}".format(num_estimators, m_samples,contamination))
+207:                    temp_str = classification_report(y_true=eval_y, y_pred=y_pred_eval, target_names=['abnormal', 'normal'])
+210:                        pd.DataFrame({'contamination_port': contamination_p, 'contamination': contamination, 'm_samples': m_samples,
+214:                    a = classification_report(y_true=eval_y, y_pred=y_pred_eval, target_names=['abnormal', 'normal'],
+218:                    transfer_rule2(clf_tcp, './result/tcp_rule_' + device_name + '.csv')
+219:                    transfer_rule2(clf_udp, './result/udp_rule_' + device_name + '.csv')
+221:                    transfer_rule_port(clf_tcp_port, './result/tcp_port_rule_' + device_name + '.csv')
+222:                    transfer_rule_port(clf_udp_port, './result/udp_port_rule_' + device_name + '.csv')
+223:                    print('transfer_rule time cost:',time.time()-start_time)
+225:                    test_x = test(['all'], feature_set, df_eval)
+227:                    print('accuracy',accuracy_score(test_x['pred'],y_pred_eval))
+228:                    test_x[test_x['pred']!=y_pred_eval].to_csv('./result/wrong.csv')
+237:                        eval_x['pred_y'] = y_pred_eval
+245:def test_port(device_list, feature_set,df_test):#
+246:#input device_list: name of device (type: list), feature_set: e.g.['sum_len'], df_test: type: DataFrame
+264:        for f in range(len(feature_set)):
+266:                condition1 = condition1 or (((udp_x_test[feature_set[f]] == udp_clf[str(f)].iloc[i])))
+269:                condition1 = condition1 & (((udp_x_test[feature_set[f]] == udp_clf[str(f)].iloc[i])))
+279:        for f in range(len(feature_set)):
+282:                condition2 = condition2 or (((tcp_x_test[feature_set[f]] == tcp_clf[str(f)].iloc[i])))
+284:                condition2 = condition2 & (((tcp_x_test[feature_set[f]] == tcp_clf[str(f)].iloc[i])))
+306:def test(device_list, feature_set,df_test):#
+307:    # input device_list: name of device (type: list), feature_set: e.g.['sum_len'], df_test: type: DataFrame
+308:    feature_set_port = ['port_' + str(15 - i) for i in range(16)]
+337:        for f in range(len(feature_set)):
+339:                condition1 = condition1 or (((udp_x_test[feature_set[f]] <= udp_clf[str(f)].iloc[i]) & (
+340:                        udp_x_test[feature_set[f]] > udp_clf[str(f)+'_left'].iloc[i])))
+343:                condition1 = condition1 & (((udp_x_test[feature_set[f]] <= udp_clf[str(f)].iloc[i]) & (
+344:                        udp_x_test[feature_set[f]] > udp_clf[str(f)+'_left'].iloc[i])))
+353:            for f in range(len(feature_set_port)):
+355:                    condition1 = condition1 or ((udp_x_test[feature_set_port[f]] == udp_clf_port[str(f)].iloc[i]))
+358:                    condition1 = condition1 & ((udp_x_test[feature_set_port[f]] == udp_clf_port[str(f)].iloc[i]))
+370:        for f in range(len(feature_set)):
+373:                condition2 = condition2 or (((tcp_x_test[feature_set[f]] <= tcp_clf[str(f)].iloc[i]) & (tcp_x_test[feature_set[f]] > tcp_clf[str(f)+'_left'].iloc[i])) )
+375:                condition2 = condition2 & (((tcp_x_test[feature_set[f]] <= tcp_clf[str(f)].iloc[i]) & (tcp_x_test[feature_set[f]] > tcp_clf[str(f)+'_left'].iloc[i])))
+383:            for f in range(len(feature_set_port)):
+385:                    condition2 = condition2 or (((tcp_x_test[feature_set_port[f]] == tcp_clf_port[str(f)].iloc[i])))
+387:                    condition2 = condition2 & (((tcp_x_test[feature_set_port[f]] == tcp_clf_port[str(f)].iloc[i])))
+409:def get_Anomaly_ID_test(df_test_with_pred, df_test_data):  #DateFrame
+441:def get_Anomaly_ID(df,threshold=0.95):#DateFrame
+456:def filter(anomaly_df, control_all_pk_df):# anomaly_df which dedicate the anomaly in the first stage
+459:def pass_(anomaly_df, control_all_pk_df):# anomaly_df which dedicate the anomaly in the first stage
+462:def main(attack_name='all',device_list=['philips_camera'],thr_time=10,file_num=5):
+464:    feature_set=['sum_len']
+474:        train(device_name, feature_set, df_normal_train, df_attack_eval)
+480:    df_test_with_pred = test(device_list, feature_set, df_test)
+
+--- 控制脚本：传给第一阶段的特征和调用 ---
+14:import iForest_detect
+227:    pk_num = BATCH_SIZE
+232:        for i in range(0, X.shape[0], pk_num):
+233:            b_x = X[i:i + pk_num].cuda()
+236:            total_ = i + pk_num
+239:    print('total exc pk_num', total_)
+264:    print('total exc pk_num', total_)
+409:    print('total exc pk_num', total_)
+574:    feature_set = ['pk_num', 'sum_len']
+580:        df_attack_test = iForest_detect.filter(df_attack_test_data, df_attack)
+581:        df_attack_eval = iForest_detect.filter(df_attack_eval_data, df_attack)
+599:        iForest_detect.train('all', feature_set, df_normal_train, df_normal_eval, df_attack_eval_data)
+603:        df_eval_with_pred = iForest_detect.test(['all'], feature_set, df_eval_data)
+604:        iForest_detect.get_Anomaly_ID_test(df_eval_with_pred, df_eval_data)
+667:            df_test_con = iForest_detect.filter(df_test_data, df_test_con)
+671:                df_test_with_pred = iForest_detect.test(['all'], feature_set, df_test_data)
+673:                anomaly_df = iForest_detect.get_Anomaly_ID(df_test_with_pred, 0.95)
+679:                after_filer_test = iForest_detect.filter(anomaly_df, df_test_con)
+680:                pass_data = iForest_detect.pass_(anomaly_df, df_test_con)
+831:                iForest_detect.train('all', feature_set, df_normal_train, df_normal_eval, df_attack_eval_data)
+845:                df_eval_with_pred = iForest_detect.test(['all'], feature_set, df_eval_data)
+
+--- 服务端口如何从五元组得出 ---
+def add_server_port(df_data, open_source=False):
+    MAC_list = []
+    open_source_MAC_list = ['70:ee:50:18:34:43', 'f4:f2:6d:93:51:f1', '00:16:6c:ab:6b:88', '30:8c:fb:2f:e4:b2',
+                            '00:62:6e:51:27:2e', 'e8:ab:fa:19:de:4f', '00:24:e4:11:18:a8', 'ec:1a:59:83:28:11',
+                            '18:b4:30:25:be:e4', '70:ee:50:03:b8:ac', 'd0:73:d5:01:83:08', '30:8c:fb:b6:ea:45']
+    ours_MAC_list = ['e4:aa:ec:23:97:db', 'b0:59:47:a2:b2:ab', '54:ef:44:cd:f4:5d', '54:ef:44:cd:42:95',
+                    'b8:c6:aa:08:45:26', 'f8:8c:21:0b:ec:26', '7c:25:da:62:14:52', 'd4:b7:61:bc:ac:10',
+                    'b0:f8:93:42:22:bf', '90:76:9f:50:27:d9', '68:6d:bc:a9:7d:7c', 'dc:bd:7a:c6:b8:ae',
+                    '50:2c:c6:04:e2:7c', '60:38:e0:c1:c5:a0', '62:38:e0:c1:c5:a0']
+    if open_source:
+        MAC_list = open_source_MAC_list
+    else:
+        MAC_list = ours_MAC_list
+    df_data['server_port'] = 0
+    for i in range(len(df_data)):
+        src_port = int(df_data.at[i, '5-tuple'].split(',')[1].replace(" ", ""))
+        dst_port = int(df_data.at[i, '5-tuple'].split(',')[3].replace(" ", ""))
+        src_MAC = df_data.at[i, 'MAC'].split('\'')[1]
+        dst_MAC = df_data.at[i, 'MAC'].split('\'')[3]
+        # print('data ', type(src_MAC), src_MAC)
+        # print('list ', type(MAC_list[-2]), MAC_list[-2])
+        if src_MAC in MAC_list:
+            df_data.at[i, 'server_port'] = dst_port
+        else:
+            df_data.at[i, 'server_port'] = src_port
+    return df_data

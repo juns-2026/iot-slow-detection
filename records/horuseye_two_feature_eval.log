@@ -1,0 +1,18 @@
+训练通过 | 协议 6 | 正常突发 207,900
+训练通过 | 协议 17 | 正常突发 178,052
+评分完成 | segment_02.csv | BenignTraffic.pcap
+评分完成 | segment_03.csv | DDoS-SlowLoris.pcap
+评分完成 | segment_04.csv | DDoS-SlowLoris.pcap
+评分完成 | segment_05.csv | DictionaryBruteForce.pcap
+评分完成 | segment_06.csv | Recon-PortScan.pcap
+评分完成 | segment_07.csv | Recon-PortScan.pcap
+评分完成 | segment_08.csv | Recon-PortScan.pcap
+评分完成 | segment_09.csv | DDoS-SYN_Flood.pcap
+评分完成 | segment_10.csv | DDoS-UDP_Flood.pcap
+BenignTraffic.pcap | 正常误报率 20,340/108,965 = 18.67% | 未归属 0
+DDoS-SlowLoris.pcap | 候选告警率 45,432/51,863 = 87.60% | 未归属 56,917
+DictionaryBruteForce.pcap | 候选告警率 565/569 = 99.30% | 未归属 1,055
+Recon-PortScan.pcap | 候选告警率 18,124/18,124 = 100.00% | 未归属 15,372
+DDoS-SYN_Flood.pcap | 候选告警率 1,542,862/1,542,862 = 100.00% | 未归属 6,400
+DDoS-UDP_Flood.pcap | 候选告警率 573,536/573,552 = 100.00% | 未归属 7,438
+已保存 results/horuseye/two_feature_metrics.csv

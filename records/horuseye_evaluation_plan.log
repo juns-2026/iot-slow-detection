@@ -1,0 +1,8 @@
+fit | BenignTraffic.pcap | 2,696,585 帧
+score | BenignTraffic.pcap | 902,086 帧
+score | DDoS-SYN_Flood.pcap | 2,901,590 帧
+score | DDoS-SlowLoris.pcap | 623,115 帧
+score | DDoS-UDP_Flood.pcap | 9,144,890 帧
+score | DictionaryBruteForce.pcap | 10,405 帧
+score | Recon-PortScan.pcap | 141,740 帧
+已保存 10 个原时间段：records/horuseye_evaluation_plan.csv

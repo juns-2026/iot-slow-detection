@@ -1,0 +1,26 @@
+Cloning into '/home/p4/experiments/HorusEye-v1.0.1'...
+Note: switching to 'ee3b8ccc3ab61d9f7399808c41e4c6303d8456f3'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HorusEye commit: ee3b8ccc3ab61d9f7399808c41e4c6303d8456f3
+-rw-rw-r-- 1 p4 p4 22926 Dec 10 01:50 /home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py
+-rw-rw-r-- 1 p4 p4  4349 Dec 10 01:50 /home/p4/experiments/HorusEye-v1.0.1/pcap_process/csv_process_attack.py
+-rw-rw-r-- 1 p4 p4 13349 Dec 10 01:50 /home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py
+-rw-rw-r-- 1 p4 p4  7677 Dec 10 01:50 /home/p4/experiments/HorusEye-v1.0.1/pcap_process/pcap2csv_attack.py
+Python 3.12.3
+NumPy 2.5.4 | pandas 3.1.1 | scikit-learn 1.9.1
+CPU 训练和预测检查通过： [1, 1, 1, 1]

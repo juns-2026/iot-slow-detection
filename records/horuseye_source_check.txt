@@ -1,0 +1,135 @@
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:1:import pandas as pd
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:2:import os
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:3:import numpy as np
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:4:from collections import defaultdict
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:5:import hashlib
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:6:import time
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:8:import warnings
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:11:def add_server_port(df_data, open_source=False):
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:38:def filter_loc_com(df):
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:47:    return tcp.append(udp)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:50:def extract_flow_size_burst(in_csv, out_csv, thr_time, manul_cut,count_pk,pk_thr):
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:51:    df = pd.read_csv(in_csv)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:62:    real_pack_len_sum = defaultdict(list)  # hash_key :{'cur_timestamp','sum_len','udp_tcp','5-tuple',pk_num,MAC}
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:63:    pack_len_sum = pd.DataFrame(columns=['5-tuple', 'sum_len', 'udp_tcp','pk_num','MAC'])  # udp-0 tcp-1,for one burst
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:64:    # thr_time=10
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:66:    # thr_time=10 #every 1 min to extract UDP flow.
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:78:            if (cur_time - value[0] > thr_time or value[4] > pk_thr):
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:79:                pack_len_sum = pack_len_sum.append(
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:80:                    pd.DataFrame({'5-tuple': value[3], 'sum_len': value[1], 'udp_tcp': value[2], 'pk_num': value[4],
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:94:                value.append(0)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:96:                value.append(1)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:99:            value.append(five_tuple)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:100:            value.append(1) #pk_num is 1 :value[4]
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:101:            value.append(MAC)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:108:            pack_len_sum = pack_len_sum.append(
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:109:                pd.DataFrame({'5-tuple': value[3], 'sum_len': value[1], 'udp_tcp': value[2], 'pk_num': value[4],
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:114:    pack_len_sum.to_csv(out_csv)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:119:    df_data = pd.read_csv(out_csv)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:131:    df_data.to_csv(out_csv, index=False)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:138:def extract_flow_size(in_csv, out_csv,thr_time,manul_TCP_cut):
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:139:    df=pd.read_csv(in_csv)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:150:    real_pack_len_sum=defaultdict(list)# '5-tuple':{'cur_timestamp','sum_len'}
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:151:    pack_len_sum=pd.DataFrame(columns=['5-tuple','sum_len','udp_tcp'])#udp-0 tcp-1
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:152:    #thr_time=10
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:154:    #thr_time=10 #every 1 min to extract UDP flow.
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:162:                pack_len_sum=pack_len_sum.append(pd.DataFrame({'5-tuple':key,'sum_len':value[1],'udp_tcp':1},index=[0]))
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:166:        if((cur_time-old_time)>thr_time):
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:173:                    pack_len_sum=pack_len_sum.append(pd.DataFrame({'5-tuple':key,'sum_len':value[1],'udp_tcp':value[2]},index=[0]))
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:183:                temp_pack.append(0)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:185:                temp_pack.append(1)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:197:                pack_len_sum = pack_len_sum.append(
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:198:                    pd.DataFrame({'5-tuple': key, 'sum_len': value[1], 'udp_tcp': value[2]}, index=[0]))
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:201:    pack_len_sum.to_csv(out_csv)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:202:def file_name_walk(file_dir):
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:207:                file_list.append("{}/{}".format(root, file))
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:212:def open_source_data_process():
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:213:    thr_time = 1
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:214:    pk_thr = 14
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:219:    save_root = '../DataSets/Open-Source/normal-flow-level-device_{}_dou_burst_{}_add_pk'.format(str(thr_time), pk_thr)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:231:            count_pk = extract_flow_size_burst(file_name, save_path, thr_time, manul_TCP_cut, count_pk, pk_thr)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:237:def main():
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:242:    thr_time=1
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:243:    pk_thr=14
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:251:        # save_root = '../DataSets/Anomaly/attack-flow-level-device_{}_dou_burst_{}_add_pk/{}'.format(str(thr_time),pk_thr,type_name)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:253:        save_root = '../DataSets/normal-flow-level-device_{}_dou_burst_{}_add_pk/{}'.format(str(thr_time),pk_thr,type_name)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:267:            count_pk=extract_flow_size_burst(file_name, save_path,thr_time,manul_TCP_cut,count_pk,pk_thr)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:269:def roubust_process():
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:271:    thr_time=1
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:272:    pk_thr=14
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:278:        save_root = '../DataSets/robust/{}/attack-flow-level-device_{}_dou_burst_{}_add_pk'.format(type_name, str(thr_time),pk_thr)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py:286:            count_pk=extract_flow_size_burst(file_name, save_path,thr_time,manul_TCP_cut,count_pk,pk_thr)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/csv_process_attack.py:1:import enum
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/csv_process_attack.py:2:import pandas as pd
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/csv_process_attack.py:3:from datetime import datetime
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/csv_process_attack.py:4:import os
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/csv_process_attack.py:10:def file_name_walk(file_dir):
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/csv_process_attack.py:15:                file_list.append("{}/{}".format(root, file))
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/csv_process_attack.py:19:def new_extract(inputName, saveName):
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/csv_process_attack.py:24:    # df = pd.read_csv(inputName, delimiter="|", names=col_names, nrows=100)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/csv_process_attack.py:25:    tcp = pd.read_csv(inputName, delimiter="|", names=col_names)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/csv_process_attack.py:37:    tcp.to_csv(saveName, index=False)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/csv_process_attack.py:38:    #df = pd.read_csv(saveName)
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/csv_process_attack.py:41:def open_source_data_process():
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/csv_process_attack.py:57:def main():
+/home/p4/experiments/HorusEye-v1.0.1/pcap_process/csv_process_attack.py:79:def roubust_process():
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:1:from load_data import *
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:3:import numpy as np
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:4:import matplotlib.pyplot as plt
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:5:from sklearn.ensemble import IsolationForest
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:6:from sklearn.metrics import classification_report,accuracy_score
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:7:from sklearn.metrics import precision_score
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:8:from sklearn.cluster import DBSCAN
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:10:def transfer_rule_port(clf, path):
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:36:    merge.to_csv(path)
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:38:def transfer_rule2(clf, path):
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:67:    #Feature_domain.to_csv('./result/Feature_domain.csv')
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:81:        merge = merge.append(temp)
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:94:                merge = merge.append(temp)
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:105:            merge = merge.append(temp)
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:119:        merge_ = merge_.append(pd.Series(merge.iloc[0]))
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:139:            merge_ = merge_.append(pd.Series(merge.iloc[i + 1]))
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:141:    merge_.to_csv(path)
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:144:def train(device_name, feature_set, df_normal_train, df_normal_eval, df_attack_eval):
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:156:    df_eval = df_normal_eval.append(df_attack_eval)
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:202:                    eval_y = udp_eval_y.append(tcp_eval_y)
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:203:                    eval_x = udp_x_eval.append(tcp_x_eval)
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:209:                    iforest_record = iforest_record.append(
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:228:                    test_x[test_x['pred']!=y_pred_eval].to_csv('./result/wrong.csv')
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:238:                        eval_x.to_csv('./result/test_pred_' + device_name + '.csv')
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:242:    iforest_record.to_csv('./result/iforest_record.csv')
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:245:def test_port(device_list, feature_set,df_test):#
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:246:#input device_list: name of device (type: list), feature_set: e.g.['sum_len'], df_test: type: DataFrame
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:256:        udp_clf = udp_clf.append(pd.read_csv('./result/udp_rule_' + device_name + '.csv'))
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:257:        tcp_clf = tcp_clf.append(pd.read_csv('./result/tcp_rule_' + device_name + '.csv'))
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:294:    test_x=udp_x_test.append(tcp_x_test)
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:295:    test_y=udp_test_y.append(tcp_test_y)
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:302:    result_table=result_table.append(pd.DataFrame({'device_name':device_name,'abnormal_precision': round(return_table['abnormal']['precision'],3), 'abnormal_recall': round(return_table['abnormal']['recall'],3),'normal_precision': round(return_table['normal']['precision'],3), 'normal_recall': round(return_table['normal']['recall'],3),'support': return_table['normal']['support'],}, index=[0]))
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:303:    result_table.to_csv('./result/result_table.csv')
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:304:    return test_x #['5-tuple','sum_len','pred','pk_num']
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:306:def test(device_list, feature_set,df_test):#
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:307:    # input device_list: name of device (type: list), feature_set: e.g.['sum_len'], df_test: type: DataFrame
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:322:        udp_clf = udp_clf.append(pd.read_csv('./result/udp_rule_' + device_name + '.csv'))
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:323:        tcp_clf = tcp_clf.append(pd.read_csv('./result/tcp_rule_' + device_name + '.csv'))
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:325:        tcp_clf_port = tcp_clf_port.append(pd.read_csv('./result/tcp_port_rule_' + device_name + '.csv'))
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:326:        udp_clf_port = udp_clf_port.append(pd.read_csv('./result/udp_port_rule_' + device_name + '.csv'))
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:397:    test_x=udp_x_test.append(tcp_x_test)
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:398:    test_y=udp_test_y.append(tcp_test_y)
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:405:    result_table=result_table.append(pd.DataFrame({'device_name':device_name,'abnormal_precision': round(return_table['abnormal']['precision'],3), 'abnormal_recall': round(return_table['abnormal']['recall'],3),'normal_precision': round(return_table['normal']['precision'],3), 'normal_recall': round(return_table['normal']['recall'],3),'support': return_table['normal']['support'],}, index=[0]))
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:406:    result_table.to_csv('./result/result_table.csv')
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:407:    return test_x #['5-tuple','sum_len','pred','pk_num']
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:409:def get_Anomaly_ID_test(df_test_with_pred, df_test_data):  #DateFrame
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:422:        df_pred = df_abnormal[['key', 'pred']].append(df_normal[['key', 'pred']])
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:429:        threshold_record = threshold_record.append(
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:438:    threshold_record.to_csv('./result/threshold_record_test.csv')
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:441:def get_Anomaly_ID(df,threshold=0.95):#DateFrame
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:453:    df44 = df44.append(df11[~df11['key'].isin(df33["key"])])
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:456:def filter(anomaly_df, control_all_pk_df):# anomaly_df which dedicate the anomaly in the first stage
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:459:def pass_(anomaly_df, control_all_pk_df):# anomaly_df which dedicate the anomaly in the first stage
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:462:def main(attack_name='all',device_list=['philips_camera'],thr_time=10,file_num=5):
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:464:    feature_set=['sum_len']
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:467:    df_attack=load_iot_attack(attack_name,thr_time)
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:470:        df_normal= load_iot_data( device_list= [device_name] , thr_time=thr_time,begin=0,end=5)
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:473:        df_normal_test=df_normal_test.append(df_normal_test_part) #accumulate for testing
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:477:    df_test = df_normal_test.append(df_attack_test)
+/home/p4/experiments/HorusEye-v1.0.1/iForest_detect.py:482:    anomaly_df.to_csv('./result/pre_anomaly_5-tuple.csv')
