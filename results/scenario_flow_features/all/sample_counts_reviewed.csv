@@ -1,0 +1,13 @@
+source_pcap,scenario_label,split,original_flows,included_flows,excluded_flows
+DictionaryBruteForce.pcap,DICTIONARYBRUTEFORCE,train,9206,533,8673
+DictionaryBruteForce.pcap,DICTIONARYBRUTEFORCE,test,1703,567,1136
+BenignTraffic.pcap,BENIGN,train,188758,188758,0
+BenignTraffic.pcap,BENIGN,test,32565,32565,0
+DDoS-SlowLoris.pcap,DDOS-SLOWLORIS,train,161557,69247,92310
+DDoS-SlowLoris.pcap,DDOS-SLOWLORIS,test,56188,24015,32173
+Recon-PortScan.pcap,RECON-PORTSCAN,train,293643,125017,168626
+Recon-PortScan.pcap,RECON-PORTSCAN,test,46306,18124,28182
+DDoS-SYN_Flood.pcap,DDOS-SYN_FLOOD,train,1506134,1181156,324978
+DDoS-SYN_Flood.pcap,DDOS-SYN_FLOOD,test,400424,393518,6906
+DDoS-UDP_Flood.pcap,DDOS-UDP_FLOOD,train,33395,17465,15930
+DDoS-UDP_Flood.pcap,DDOS-UDP_FLOOD,test,15712,9138,6574

@@ -1,0 +1,6 @@
+source_pcap,split,start_utc,allowed_src_ips,protocol,dst_ip,dst_port,source_mac,decision,evidence,expected_flows
+DictionaryBruteForce.pcap,train,2022-10-14T16:15:00+00:00,192.168.137.225,TCP,192.168.137.161,22,dc:a6:32:dc:27:d5,include_candidate,已核对发送设备与TCP/22端点，逐流认证结果未知,10
+DictionaryBruteForce.pcap,train,2022-10-14T16:30:00+00:00,192.168.137.225,TCP,192.168.137.238,22,dc:a6:32:dc:27:d5,include_candidate,已核对发送设备与TCP/22端点，逐流认证结果未知,10
+DictionaryBruteForce.pcap,train,2022-10-17T13:20:00+00:00,192.168.137.65,TCP,192.168.137.67,22,dc:a6:32:dc:27:d5,include_candidate,已核对发送设备与TCP/22端点，逐流认证结果未知,513
+DictionaryBruteForce.pcap,test,2022-10-17T14:55:00+00:00,192.168.137.65,TCP,192.168.137.11,554,dc:a6:32:dc:27:d5,include_candidate,已核对发送设备与RTSP端点，未观察到401，逐流认证结果未知,356
+DictionaryBruteForce.pcap,test,2022-10-17T14:55:00+00:00,192.168.137.65,TCP,192.168.137.140,554,dc:a6:32:dc:27:d5,include_candidate,已核对发送设备与RTSP端点，未观察到401，逐流认证结果未知,211

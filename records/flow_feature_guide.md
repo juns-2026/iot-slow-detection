@@ -46,3 +46,17 @@
 ## 在虚拟机读结果
 
 小规模核对表在 results/scenario_flow_features/pilot/sample_counts.csv。六类完整汇总表在 results/scenario_flow_features/all/sample_counts.csv，每一行对应一个场景的训练或测试部分。相应目录下的 .sqlite 文件保存逐流特征，可用 Python 自带的 sqlite3 查询 flows 视图。每个数据库还有 segments 表，可查每段的起止时间、实读和纳入帧数。各源的长窗口统计要在下一阶段按时间另算。
+
+<!-- reviewed-flow-labels:start -->
+## 评估标签的确定与适用范围
+
+每条样本是一个既定时间段内按方向聚合的五元组。原始 `scenario_label` 记录所属抓包场景。构建评估集时，正常类取自正常抓包；攻击候选依据对应场景的审核规则选取。攻击场景中未纳入的流保留原始记录，不赋予正常标签。
+
+先将论文列出的攻击组设备 MAC 与各时间段抓包中的源 MAC、源 IPv4 对照，再按发送方向和目标范围选择单向流。IP 的归属限定在相应抓包和时间段内。例如，UDP 洪泛测试段的 `192.168.137.224` 对应两台设备。按五元组与抓包逐流核对，687 条流中有 560 条仅来自攻击组设备，127 条仅来自另一设备，两个 MAC 共用五元组的流为 0 条。仅归属攻击组设备的流继续参与洪泛目标筛选。
+
+端口扫描按已审核的分段目标组选择；SYN 洪泛、UDP 洪泛、SlowLoris 和字典暴破按各自规则中的协议、目标地址及适用的端口条件选择。设备身份、时间段、地址和端口用于样本归属与复核，不作为分类器输入。SYN 标志、时长和应用层抽查用于说明场景证据，未设置逐流 SYN 数或最小时长门槛。
+
+评估指标以候选标签为参照。字典暴破训练段的 533 条候选流发往 TCP/22，测试段的 567 条候选流发往 RTSP/554。测试抓包中观察到 RTSP 响应，未解码到 401，逐流认证结果未知；解释该类召回率时需考虑训练与测试服务不同。SlowLoris 的端点归属也不能证明每一条流都成功占用了服务端资源。
+
+规则文件位于 `records/`：`bruteforce_label_rules.csv`、`slowloris_label_rules.csv`、`portscan_label_rules.csv` 和 `flood_label_rules.csv`。UDP 测试段还需使用 `udp_test_224_mac_flows.csv` 核对设备归属。六类计数见 `results/scenario_flow_features/all/sample_counts_reviewed.csv`。
+<!-- reviewed-flow-labels:end -->

@@ -1,0 +1,21 @@
+正在筛选 BenignTraffic.pcap
+正在筛选 DDoS-SYN_Flood.pcap
+正在筛选 DDoS-SlowLoris.pcap
+正在筛选 DDoS-UDP_Flood.pcap
+正在筛选 DictionaryBruteForce.pcap
+正在筛选 Recon-PortScan.pcap
+DictionaryBruteForce.pcap | train | 原库 9,206 | 新库 533
+DictionaryBruteForce.pcap | test | 原库 1,703 | 新库 567
+BenignTraffic.pcap | train | 原库 188,758 | 新库 188,758
+BenignTraffic.pcap | test | 原库 32,565 | 新库 32,565
+DDoS-SlowLoris.pcap | train | 原库 161,557 | 新库 69,247
+DDoS-SlowLoris.pcap | test | 原库 56,188 | 新库 24,015
+Recon-PortScan.pcap | train | 原库 293,643 | 新库 125,017
+Recon-PortScan.pcap | test | 原库 46,306 | 新库 18,124
+DDoS-SYN_Flood.pcap | train | 原库 1,506,134 | 新库 1,181,156
+DDoS-SYN_Flood.pcap | test | 原库 400,424 | 新库 393,518
+DDoS-UDP_Flood.pcap | train | 原库 33,395 | 新库 17,465
+DDoS-UDP_Flood.pcap | test | 原库 15,712 | 新库 9,138
+train 合计：1,582,176
+test 合计：477,927
+全部核对通过，已发布：/home/p4/experiments/iot_slow_detection/results/scenario_flow_features/all/reviewed_flows.sqlite
