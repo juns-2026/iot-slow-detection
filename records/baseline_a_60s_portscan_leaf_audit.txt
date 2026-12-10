@@ -1,0 +1,5 @@
+BENIGN | 单包 1 | 多包 0 | 合计 1
+DDOS-SYN_FLOOD | 单包 915,929 | 多包 2 | 合计 915,931
+DICTIONARYBRUTEFORCE | 单包 0 | 多包 3 | 合计 3
+RECON-PORTSCAN | 单包 18,101 | 多包 23 | 合计 18,124
+核对通过：端口扫描叶子计数与混淆矩阵一致

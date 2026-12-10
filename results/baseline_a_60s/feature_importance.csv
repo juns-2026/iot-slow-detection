@@ -1,0 +1,12 @@
+feature,importance
+max_frame_bytes,0.40337020615587227
+packet_count,0.263422599624812
+syn_count,0.1324254221399288
+protocol_id,0.10661860594538086
+fin_count,0.09245265568741742
+iat_mean_us,0.001683873441424828
+duration_ns,2.6636867167540375e-05
+frame_bytes_total,1.3799625262307772e-10
+min_frame_bytes,0.0
+ack_count,0.0
+rst_count,0.0

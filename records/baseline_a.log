@@ -1,0 +1,13 @@
+train：六类计数逐项通过，共 1,582,176 条
+test：六类计数逐项通过，共 477,927 条
+开始训练深度上限为 5 的决策树
+               label  test_flows  precision  recall     f1  wrong_class  attack_as_benign  attack_alarm_rate
+              BENIGN       32565     0.9829  0.8886 0.9333         3629              <NA>                NaN
+      DDOS-SYN_FLOOD      393518     1.0000  0.1665 0.2855       327982                 0             1.0000
+      DDOS-UDP_FLOOD        9138     0.9998  0.9995 0.9996            5                 5             0.9995
+      DDOS-SLOWLORIS       24015     0.0662  0.9792 0.1240          499               499             0.9792
+DICTIONARYBRUTEFORCE         567     0.0000  0.0000 0.0000          567                 0             1.0000
+      RECON-PORTSCAN       18124     0.9836  0.9987 0.9911           23                 0             1.0000
+正常误报率：3,629/32,565 = 11.14%
+总体准确率：30.39% | 六类平均召回率：67.21%
+结果目录：/home/p4/experiments/iot_slow_detection/results/baseline_a

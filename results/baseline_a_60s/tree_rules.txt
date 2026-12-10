@@ -1,0 +1,49 @@
+|--- packet_count <= 113.50
+|   |--- max_frame_bytes <= 60.50
+|   |   |--- syn_count <= 1.50
+|   |   |   |--- syn_count <= 0.50
+|   |   |   |   |--- packet_count <= 13.00
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- packet_count >  13.00
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- syn_count >  0.50
+|   |   |   |   |--- iat_mean_us <= 1178690.50
+|   |   |   |   |   |--- class: 5
+|   |   |   |   |--- iat_mean_us >  1178690.50
+|   |   |   |   |   |--- class: 1
+|   |   |--- syn_count >  1.50
+|   |   |   |--- frame_bytes_total <= 150.00
+|   |   |   |   |--- class: 1
+|   |   |   |--- frame_bytes_total >  150.00
+|   |   |   |   |--- class: 1
+|   |--- max_frame_bytes >  60.50
+|   |   |--- max_frame_bytes <= 1036.50
+|   |   |   |--- protocol_id <= 11.50
+|   |   |   |   |--- fin_count <= 0.50
+|   |   |   |   |   |--- class: 3
+|   |   |   |   |--- fin_count >  0.50
+|   |   |   |   |   |--- class: 4
+|   |   |   |--- protocol_id >  11.50
+|   |   |   |   |--- class: 0
+|   |   |--- max_frame_bytes >  1036.50
+|   |   |   |--- max_frame_bytes <= 1045.50
+|   |   |   |   |--- class: 4
+|   |   |   |--- max_frame_bytes >  1045.50
+|   |   |   |   |--- protocol_id <= 11.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- protocol_id >  11.50
+|   |   |   |   |   |--- class: 0
+|--- packet_count >  113.50
+|   |--- max_frame_bytes <= 63.00
+|   |   |--- duration_ns <= 28871819776.00
+|   |   |   |--- class: 2
+|   |   |--- duration_ns >  28871819776.00
+|   |   |   |--- duration_ns <= 51243053056.00
+|   |   |   |   |--- class: 0
+|   |   |   |--- duration_ns >  51243053056.00
+|   |   |   |   |--- class: 0
+|   |--- max_frame_bytes >  63.00
+|   |   |--- frame_bytes_total <= 7680.50
+|   |   |   |--- class: 0
+|   |   |--- frame_bytes_total >  7680.50
+|   |   |   |--- class: 0
