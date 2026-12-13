@@ -1,0 +1,13 @@
+group,before,after,total,removed,added,changed
+正常,A,B,6440,0,0,0
+正常,A,C,6440,4,0,4
+正常,B,C,6440,4,0,4
+正常,C,D,6440,0,0,0
+SlowLoris候选,A,B,9916,0,0,0
+SlowLoris候选,A,C,9916,6,29,35
+SlowLoris候选,B,C,9916,6,29,35
+SlowLoris候选,C,D,9916,0,0,0
+背景候选,A,B,779,1,0,1
+背景候选,A,C,779,1,0,1
+背景候选,B,C,779,0,0,0
+背景候选,C,D,779,0,0,0

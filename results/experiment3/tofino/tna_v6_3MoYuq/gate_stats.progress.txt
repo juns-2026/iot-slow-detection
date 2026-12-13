@@ -1,0 +1,6 @@
+[gate_stats] elapsed=0s limit=240s log_bytes=0
+    PID     ELAPSED %CPU   RSS COMMAND
+[gate_stats] elapsed=20s limit=240s log_bytes=875
+    PID     ELAPSED %CPU   RSS COMMAND
+   1672       00:20 98.6 331456 p4c-barefoot
+          ^^^^^^^^^

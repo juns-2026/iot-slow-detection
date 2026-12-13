@@ -1,0 +1,220 @@
+#include <core.p4>
+#include <tna.p4>
+struct empty_header_t {}
+struct empty_metadata_t {}
+#include "util.p4"
+// Private test frames only. Epoch is floor(original timestamp / 10 seconds).
+header eth_t { bit<48> dst; bit<48> src; bit<16> kind; }
+header event_t {
+    bit<32> seq; bit<32> addr; bit<32> epoch;
+    bit<16> fid; bit<32> tick; bit<8> partial;
+    bit<8> op; bit<16> pk; bit<16> mx; bit<64> ns;
+    bit<16> sy; bit<16> ak; bit<16> fn;
+    bit<8> slot; bit<16> count; bit<8> result; bit<16> flow_slot; bit<32> until_tick;
+    bit<8> packets; bit<8> maximum; bit<8> duration; bit<8> iat;
+    bit<8> syn; bit<8> ack; bit<8> fin; bit<8> prediction; bit<8> alarm;
+}
+// Capture envelope, followed by the IPv4 and TCP base headers on data frames.
+header stamp_t { bit<64> now; bit<16> wire; }
+header ipbase_t { bit<72> prefix; bit<8> proto; bit<16> checksum; bit<32> src; bit<32> dst; }
+header tcpbase_t { bit<16> sport; bit<16> dport; bit<72> middle; bit<8> flags; bit<48> tail; }
+struct headers_t { eth_t eth; event_t ev; stamp_t stamp; ipbase_t ip; tcpbase_t tcp; }
+struct meta_t { bit<32> idx; bit<96> cell; bit<32> elapsed; bit<16> value; bit<32> head; bit<32> expires; bit<48> prior; bit<32> owner; bit<64> gaps;
+    bit<32> pos; bit<96> tag; bit<96> saved; bit<208> data;
+    bit<64> born; bit<16> pk; bit<16> mx; bit<16> sy; bit<16> ak; bit<16> fn; }
+
+parser Parse(packet_in pkt, out headers_t h, out meta_t m, out ingress_intrinsic_metadata_t ig) {
+    TofinoIngressParser() native_parser;
+    state start { native_parser.apply(pkt,ig); transition ethernet; }
+    state ethernet {
+        pkt.extract(h.eth);
+        transition select(h.eth.kind) { 16w0x88b5: read_event; default: accept; }
+    }
+    state read_event {
+        pkt.extract(h.ev);
+        transition select(h.ev.op) { 0: read_data; default: accept; }
+    }
+    state read_data {
+        pkt.extract(h.stamp);
+        pkt.extract(h.ip);
+        pkt.extract(h.tcp);
+        transition accept;
+    }
+}
+
+control Classify(inout headers_t h, inout meta_t m, in ingress_intrinsic_metadata_t ig,
+    in ingress_intrinsic_metadata_from_parser_t fp,
+    inout ingress_intrinsic_metadata_for_deparser_t dp,
+    inout ingress_intrinsic_metadata_for_tm_t tm) {
+
+    action put_packets(bit<8> x) { h.ev.packets=x; }
+    table bin_packets {
+        key = { h.ev.pk: ternary; }
+        actions = { put_packets; }
+        size = 4;
+        const default_action = put_packets(1);
+        const entries = {
+            16w0 &&& 16w65520: put_packets(0);
+            16w16 &&& 16w65534: put_packets(0);
+            16w18 &&& 16w65535: put_packets(0);
+        }
+    }
+
+    action put_maximum(bit<8> x) { h.ev.maximum=x; }
+    table bin_maximum {
+        key = { h.ev.mx: ternary; }
+        actions = { put_maximum; }
+        size = 9;
+        const default_action = put_maximum(2);
+        const entries = {
+            16w0 &&& 16w65408: put_maximum(0);
+            16w128 &&& 16w65472: put_maximum(0);
+            16w192 &&& 16w65504: put_maximum(0);
+            16w224 &&& 16w65520: put_maximum(0);
+            16w240 &&& 16w65532: put_maximum(0);
+            16w244 &&& 16w65534: put_maximum(0);
+            16w246 &&& 16w65534: put_maximum(1);
+            16w248 &&& 16w65528: put_maximum(1);
+        }
+    }
+
+    action put_duration(bit<8> x) { h.ev.duration=x; }
+    table bin_duration {
+        key = { h.ev.ns[31:0]: ternary; }
+        actions = { put_duration; }
+        size = 74;
+        const default_action = put_duration(5);
+        const entries = {
+            32w0 &&& 32w4294950912: put_duration(0);
+            32w16384 &&& 32w4294966272: put_duration(0);
+            32w17408 &&& 32w4294967168: put_duration(0);
+            32w17536 &&& 32w4294967288: put_duration(0);
+            32w17544 &&& 32w4294967294: put_duration(0);
+            32w17546 &&& 32w4294967294: put_duration(1);
+            32w17548 &&& 32w4294967292: put_duration(1);
+            32w17552 &&& 32w4294967280: put_duration(1);
+            32w17568 &&& 32w4294967264: put_duration(1);
+            32w17600 &&& 32w4294967232: put_duration(1);
+            32w17664 &&& 32w4294967040: put_duration(1);
+            32w17920 &&& 32w4294966784: put_duration(1);
+            32w18432 &&& 32w4294965248: put_duration(1);
+            32w20480 &&& 32w4294963200: put_duration(1);
+            32w24576 &&& 32w4294959104: put_duration(1);
+            32w32768 &&& 32w4294950912: put_duration(1);
+            32w49152 &&& 32w4294963200: put_duration(1);
+            32w53248 &&& 32w4294965248: put_duration(1);
+            32w55296 &&& 32w4294966784: put_duration(1);
+            32w55808 &&& 32w4294967040: put_duration(1);
+            32w56064 &&& 32w4294967264: put_duration(1);
+            32w56096 &&& 32w4294967280: put_duration(1);
+            32w56112 &&& 32w4294967292: put_duration(1);
+            32w56116 &&& 32w4294967294: put_duration(1);
+            32w56118 &&& 32w4294967294: put_duration(2);
+            32w56120 &&& 32w4294967288: put_duration(2);
+            32w56128 &&& 32w4294967232: put_duration(2);
+            32w56192 &&& 32w4294967168: put_duration(2);
+            32w56320 &&& 32w4294966272: put_duration(2);
+            32w57344 &&& 32w4294959104: put_duration(2);
+            32w65536 &&& 32w4294901760: put_duration(2);
+            32w131072 &&& 32w4294836224: put_duration(2);
+            32w262144 &&& 32w4294705152: put_duration(2);
+            32w524288 &&& 32w4294443008: put_duration(2);
+            32w1048576 &&& 32w4293918720: put_duration(2);
+            32w2097152 &&& 32w4294443008: put_duration(2);
+            32w2621440 &&& 32w4294705152: put_duration(2);
+            32w2883584 &&& 32w4294934528: put_duration(2);
+            32w2916352 &&& 32w4294950912: put_duration(2);
+            32w2932736 &&& 32w4294963200: put_duration(2);
+            32w2936832 &&& 32w4294966784: put_duration(2);
+            32w2937344 &&& 32w4294967040: put_duration(2);
+            32w2937600 &&& 32w4294967232: put_duration(2);
+            32w2937664 &&& 32w4294967264: put_duration(2);
+            32w2937696 &&& 32w4294967280: put_duration(2);
+            32w2937712 &&& 32w4294967280: put_duration(3);
+            32w2937728 &&& 32w4294967168: put_duration(3);
+            32w2937856 &&& 32w4294966272: put_duration(3);
+            32w2938880 &&& 32w4294965248: put_duration(3);
+            32w2940928 &&& 32w4294959104: put_duration(3);
+            32w2949120 &&& 32w4294901760: put_duration(3);
+            32w3014656 &&& 32w4294963200: put_duration(3);
+            32w3018752 &&& 32w4294966272: put_duration(3);
+            32w3019776 &&& 32w4294966784: put_duration(3);
+            32w3020288 &&& 32w4294967040: put_duration(3);
+            32w3020544 &&& 32w4294967264: put_duration(3);
+            32w3020576 &&& 32w4294967294: put_duration(3);
+            32w3020578 &&& 32w4294967294: put_duration(4);
+            32w3020580 &&& 32w4294967292: put_duration(4);
+            32w3020584 &&& 32w4294967288: put_duration(4);
+            32w3020592 &&& 32w4294967280: put_duration(4);
+            32w3020608 &&& 32w4294967232: put_duration(4);
+            32w3020672 &&& 32w4294967168: put_duration(4);
+            32w3020800 &&& 32w4294965248: put_duration(4);
+            32w3022848 &&& 32w4294963200: put_duration(4);
+            32w3026944 &&& 32w4294965248: put_duration(4);
+            32w3028992 &&& 32w4294966272: put_duration(4);
+            32w3030016 &&& 32w4294967040: put_duration(4);
+            32w3030272 &&& 32w4294967264: put_duration(4);
+            32w3030304 &&& 32w4294967288: put_duration(4);
+            32w3030312 &&& 32w4294967292: put_duration(4);
+            32w3030316 &&& 32w4294967294: put_duration(4);
+            32w3030318 &&& 32w4294967295: put_duration(4);
+        }
+    }
+
+    action put_syn(bit<8> x) { h.ev.syn=x; }
+    table bin_syn {
+        key = { h.ev.sy: ternary; }
+        actions = { put_syn; }
+        size = 2;
+        const default_action = put_syn(1);
+        const entries = {
+            16w0 &&& 16w65532: put_syn(0);
+        }
+    }
+
+    action put_ack(bit<8> x) { h.ev.ack=x; }
+    table bin_ack {
+        key = { h.ev.ak: ternary; }
+        actions = { put_ack; }
+        size = 7;
+        const default_action = put_ack(3);
+        const entries = {
+            16w0 &&& 16w65535: put_ack(0);
+            16w1 &&& 16w65535: put_ack(1);
+            16w2 &&& 16w65535: put_ack(1);
+            16w3 &&& 16w65535: put_ack(2);
+            16w4 &&& 16w65532: put_ack(2);
+            16w8 &&& 16w65535: put_ack(2);
+        }
+    }
+
+    action put_fin(bit<8> x) { h.ev.fin=x; }
+    table bin_fin {
+        key = { h.ev.fn: ternary; }
+        actions = { put_fin; }
+        size = 3;
+        const default_action = put_fin(2);
+        const entries = {
+            16w0 &&& 16w65535: put_fin(0);
+            16w1 &&& 16w65535: put_fin(1);
+        }
+    }
+    apply {
+        tm.bypass_egress = 1w1;
+        tm.ucast_egress_port = 2;
+        if (fp.parser_err == 0 && h.ev.isValid() && ig.ingress_port == 1 && h.ev.op == 1) {
+            bin_packets.apply();
+            bin_maximum.apply();
+            bin_duration.apply();
+            bin_syn.apply();
+            bin_ack.apply();
+            bin_fin.apply();
+        } else { dp.drop_ctl = 1; }
+    }
+}
+control Emit(packet_out pkt, inout headers_t h, in meta_t m,
+             in ingress_intrinsic_metadata_for_deparser_t dp) {
+    apply { pkt.emit(h.eth); pkt.emit(h.ev); }
+}
+Pipeline(Parse(),Classify(),Emit(),EmptyEgressParser(),EmptyEgress(),EmptyEgressDeparser()) pipe;
+Switch(pipe) main;

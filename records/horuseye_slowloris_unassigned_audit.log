@@ -1,0 +1,15 @@
+DDoS-SlowLoris.pcap | 已扫描 1,000,000 帧
+DDoS-SlowLoris.pcap | 已扫描 2,000,000 帧
+第 3 段 | DDoS-SlowLoris.pcap | score | 原始 434,760 帧 | 突发 53,084 | 候选 25,826 | 未归属 27,258 | 边界跳过 27,875 包
+第 4 段 | DDoS-SlowLoris.pcap | score | 原始 188,355 帧 | 突发 55,696 | 候选 26,037 | 未归属 29,659 | 边界跳过 52,930 包
+第 3 段 | candidate | 25,826
+第 3 段 | reviewed_connection_reverse_only | 9,724
+第 3 段 | touches_reviewed_sender | 533
+第 3 段 | touches_reviewed_target | 202
+第 3 段 | outside_reviewed_sender_and_target | 16,799
+第 4 段 | candidate | 26,037
+第 4 段 | reviewed_connection_reverse_only | 19,904
+第 4 段 | touches_reviewed_sender | 298
+第 4 段 | touches_reviewed_target | 664
+第 4 段 | outside_reviewed_sender_and_target | 8,793
+两段分母核对通过，归属统计已保存：results/horuseye/slowloris_membership_audit/summary.csv

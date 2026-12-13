@@ -1,0 +1,5 @@
+Priority and time boundaries OK; all 768 cursor positions OK
+Python vs BMv2 vectors 0 774 [770, 1, 1, 2]
+Python vs BMv2 vectors 1 4887 [1904, 2008, 0, 975]
+Python vs BMv2 vectors 2 24071 [15628, 344, 7116, 983]
+Python vs BMv2 vectors 3 1648 [1041, 183, 276, 148]

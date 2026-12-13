@@ -1,0 +1,6 @@
+[dir8192] elapsed=0s limit=240s log_bytes=0
+    PID     ELAPSED %CPU   RSS COMMAND
+[dir8192] elapsed=21s limit=240s log_bytes=869
+    PID     ELAPSED %CPU   RSS COMMAND
+   2312       00:20 98.9 343788 p4c-barefoot
+          ^^^^^^^^^

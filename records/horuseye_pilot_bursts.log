@@ -1,0 +1,11 @@
+开始转换 benign_train_10s.pcap
+Traceback (most recent call last):
+  File "/home/p4/experiments/iot_slow_detection/scripts/horuseye_pilot_bursts.py", line 46, in <module>
+    pcap2csv(str(pcap), str(packet_csv))
+  File "/home/p4/experiments/HorusEye-v1.0.1/pcap_process/pcap2csv_attack.py", line 121, in pcap2csv
+    if not render_csv_row(packet[1], packet[0], fh_csv):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/p4/experiments/HorusEye-v1.0.1/pcap_process/pcap2csv_attack.py", line 32, in render_csv_row
+    if ISIP:
+       ^^^^
+NameError: name 'ISIP' is not defined

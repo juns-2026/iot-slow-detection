@@ -1,0 +1,24 @@
+edge 0 分配/门槛拒绝/满槽/重复 [770, 1, 1, 2] 峰值 768
+BenignTraffic.pcap 1 分配/门槛拒绝/满槽/重复 [1904, 2008, 0, 975] 峰值 66
+DDoS-SlowLoris.pcap 1 分配/门槛拒绝/满槽/重复 [15628, 344, 7116, 983] 峰值 768
+DDoS-SlowLoris.pcap 2 分配/门槛拒绝/满槽/重复 [1041, 183, 276, 148] 峰值 768
+P4 编译通过，开始隔离回放
+PASS case 0 774
+case 1 2000 / 4887
+case 1 4000 / 4887
+PASS case 1 4887
+case 2 2000 / 24071
+case 2 4000 / 24071
+case 2 6000 / 24071
+case 2 8000 / 24071
+case 2 10000 / 24071
+case 2 12000 / 24071
+case 2 14000 / 24071
+case 2 16000 / 24071
+case 2 18000 / 24071
+case 2 20000 / 24071
+case 2 22000 / 24071
+case 2 24000 / 24071
+PASS case 2 24071
+PASS case 3 1648
+PASS 30606 real events + 774 synthetic events

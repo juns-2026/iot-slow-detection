@@ -1,0 +1,74 @@
+The table for Tree: 0 is generated
+Planter exact keys: 6048 ['packet_count', 'max_frame_bytes', 'duration_ns', 'iat_mean_us', 'syn_count', 'ack_count', 'fin_count']
+grid 6048 matched
+fit 88666 matched
+validation 16356 matched
+test 27733 matched
+edge 0 分配/门槛拒绝/满槽/重复 [770, 1, 1, 2] 峰值 768
+BenignTraffic.pcap 1 分配/门槛拒绝/满槽/重复 [1904, 2008, 0, 975] 峰值 66
+DDoS-SlowLoris.pcap 1 分配/门槛拒绝/满槽/重复 [15628, 344, 7116, 983] 峰值 768
+DDoS-SlowLoris.pcap 2 分配/门槛拒绝/满槽/重复 [1041, 183, 276, 148] 峰值 768
+BenignTraffic.pcap 1 requests 4887 decisions 3438 frames 8325
+DDoS-SlowLoris.pcap 1 requests 24071 decisions 22937 frames 47008
+DDoS-SlowLoris.pcap 2 requests 1648 decisions 1358 frames 3006
+Expected final alarms {'normal': 10, 'background': 12, 'candidate': 16147}
+Integer reference OK 0 alarms 10
+Integer reference OK 1 alarms 15390
+Integer reference OK 2 alarms 769
+P4 编译通过，开始隔离回放
+Loading 6048 Planter entries
+T-01	EXACT-03	EXACT-02
+action:              Classify.vote
+runtime data:        00
+Entry has been added with handle 6047
+RuntimeCmd: 6048
+RuntimeCmd: 
+
+case 0 2000 / 8325
+case 0 4000 / 8325
+case 0 6000 / 8325
+case 0 8000 / 8325
+PASS case 0 8325 actual alarms 10
+Loading 6048 Planter entries
+T-01	EXACT-03	EXACT-02
+action:              Classify.vote
+runtime data:        00
+Entry has been added with handle 6047
+RuntimeCmd: 6048
+RuntimeCmd: 
+
+case 1 2000 / 47008
+case 1 4000 / 47008
+case 1 6000 / 47008
+case 1 8000 / 47008
+case 1 10000 / 47008
+case 1 12000 / 47008
+case 1 14000 / 47008
+case 1 16000 / 47008
+case 1 18000 / 47008
+case 1 20000 / 47008
+case 1 22000 / 47008
+case 1 24000 / 47008
+case 1 26000 / 47008
+case 1 28000 / 47008
+case 1 30000 / 47008
+case 1 32000 / 47008
+case 1 34000 / 47008
+case 1 36000 / 47008
+case 1 38000 / 47008
+case 1 40000 / 47008
+case 1 42000 / 47008
+case 1 44000 / 47008
+case 1 46000 / 47008
+PASS case 1 47008 actual alarms 15390
+Loading 6048 Planter entries
+T-01	EXACT-03	EXACT-02
+action:              Classify.vote
+runtime data:        00
+Entry has been added with handle 6047
+RuntimeCmd: 6048
+RuntimeCmd: 
+
+case 2 2000 / 3006
+PASS case 2 3006 actual alarms 769
+PASS 30606 requests + 27733 decisions

@@ -1,0 +1,34 @@
+The table for Tree: 0 is generated
+Planter exact keys: 6048 ['packet_count', 'max_frame_bytes', 'duration_ns', 'iat_mean_us', 'syn_count', 'ack_count', 'fin_count']
+grid 6048 matched
+fit 88666 matched
+validation 16356 matched
+test 27733 matched
+P4 编译通过，开始隔离回放
+Loading 6048 Planter entries
+T-01	EXACT-03	EXACT-02
+action:              Classify.vote
+runtime data:        00
+Entry has been added with handle 6047
+RuntimeCmd: 6048
+RuntimeCmd: 
+
+case 0 2000 / 33781
+case 0 4000 / 33781
+case 0 6000 / 33781
+PASS exhaustive 6048
+case 0 8000 / 33781
+case 0 10000 / 33781
+case 0 12000 / 33781
+case 0 14000 / 33781
+case 0 16000 / 33781
+case 0 18000 / 33781
+case 0 20000 / 33781
+case 0 22000 / 33781
+case 0 24000 / 33781
+case 0 26000 / 33781
+case 0 28000 / 33781
+case 0 30000 / 33781
+case 0 32000 / 33781
+PASS case 0 33781
+PASS 6048 bin combinations + 27733 TCP samples

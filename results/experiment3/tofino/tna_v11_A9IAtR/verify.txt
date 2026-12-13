@@ -1,0 +1,18 @@
+V8 context OK admit
+V8 context OK admit_stats
+32768 normal 36 10 mean change -0.7563 pp
+32768 background 18 12 mean change -0.7702 pp
+32768 candidate 16074 16147 mean change 0.3104 pp
+16384 normal 36 10 mean change -0.7563 pp
+16384 background 18 12 mean change -0.7574 pp
+16384 candidate 16074 16147 mean change 0.3023 pp
+8192 normal 36 10 mean change -0.7563 pp
+8192 background 18 12 mean change -0.7702 pp
+8192 candidate 16074 16147 mean change 0.3006 pp
+4096 normal 36 10 mean change -0.7475 pp
+4096 background 18 12 mean change -0.7445 pp
+4096 candidate 16074 16147 mean change 0.2386 pp
+2048 normal 36 10 mean change -0.7388 pp
+2048 background 18 12 mean change -0.7189 pp
+2048 candidate 16074 16147 mean change 0.2028 pp
+V10 matched 165

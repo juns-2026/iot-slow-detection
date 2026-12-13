@@ -1,0 +1,20 @@
+V8 context OK admit
+V8 context OK admit_stats
+off768 normal 36 3438 mean 1.0471%
+off768 background 18 779 mean 2.2593%
+off768 candidate 16074 23516 mean 68.0133%
+off832 normal 36 3438 mean 1.0471%
+off832 background 18 779 mean 2.2336%
+off832 candidate 17217 23516 mean 72.6420%
+off1024 normal 36 3438 mean 1.0471%
+off1024 background 18 779 mean 2.3107%
+off1024 candidate 20254 23516 mean 84.6032%
+on768 normal 10 3438 mean 0.2909%
+on768 background 12 779 mean 1.4891%
+on768 candidate 16147 23516 mean 68.3139%
+on832 normal 10 3438 mean 0.2909%
+on832 background 12 779 mean 1.4763%
+on832 candidate 17294 23516 mean 72.9031%
+on1024 normal 10 3438 mean 0.2909%
+on1024 background 12 779 mean 1.4763%
+on1024 candidate 20317 23516 mean 84.7844%

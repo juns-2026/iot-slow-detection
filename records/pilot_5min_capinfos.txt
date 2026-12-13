@@ -1,0 +1,13 @@
+File name:           /home/p4/experiments/iot_slow_detection/data/cic_iot_2023/samples/benign_first_5min.pcap
+Number of packets:   29 k
+File size:           13 MB
+Capture duration:    299.647302 seconds
+First packet time:   2022-10-07 17:15:00.350417
+Last packet time:    2022-10-07 17:19:59.997719
+
+File name:           /home/p4/experiments/iot_slow_detection/data/cic_iot_2023/samples/slowloris_first_5min.pcap
+Number of packets:   84 k
+File size:           21 MB
+Capture duration:    299.155819 seconds
+First packet time:   2022-11-03 18:18:00.843086
+Last packet time:    2022-11-03 18:22:59.998905

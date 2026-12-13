@@ -1,0 +1,5 @@
+module,status,rc,SRAM_units,TCAM_units,MapRAM_units,memory_stage_indices
+six_bins,PASS,0,6,5,0,0|1
+directory,PASS,0,14,0,14,0
+iat_us,PASS,0,9,2,0,0|2
+encoded_us,PASS,0,18,7,0,0|1|2|4|5

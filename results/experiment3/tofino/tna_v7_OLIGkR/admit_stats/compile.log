@@ -1,0 +1,31 @@
+util.p4(45): [--Wwarn=unused] warning: parser 'TofinoEgressParser' is unused
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Wwarn=unused] warning: control 'BypassEgress' is unused
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+util.p4(45): [--Winfo=removed] info: removing parser 'TofinoEgressParser'
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Winfo=removed] info: removing control 'BypassEgress'
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+admit_stats.p4(105): [--Wwarn=uninitialized-use] warning: next_pos may be uninitialized
+        void apply(inout bit<16> v, out bit<16> old) { old=v; v=next_pos; }
+                                                                ^^^^^^^^
+admit_stats.p4(476): warning: No size defined for table 'step_elapsed', setting default size to 512
+    table step_elapsed {
+          ^^^^^^^^^^^^
+admit_stats.p4(488): warning: No size defined for table 'step_diff', setting default size to 512
+    table step_diff {
+          ^^^^^^^^^
+admit_stats.p4(519): error: : condition expression too complex
+                    if (dir_diff[31:31]==1) {
+                        ^^^^^^^^^^^^^^^
+admit_stats.p4(525): error: : condition expression too complex
+                    } else if (slot_diff[31:31]==1) {
+                               ^^^^^^^^^^^^^^^^
+
+2 errors, 5 warnings generated.
+
+Skipping assembler, assembly file is empty

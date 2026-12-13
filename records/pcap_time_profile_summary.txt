@@ -1,0 +1,13 @@
+正在读取 BenignTraffic.pcap
+  总帧数=3,664,164，覆盖窗口=112，有帧窗口=112，空窗口=0
+正在读取 DDoS-SlowLoris.pcap
+  总帧数=2,351,454，覆盖窗口=230，有帧窗口=39，空窗口=191
+正在读取 DictionaryBruteForce.pcap
+  总帧数=133,138，覆盖窗口=850，有帧窗口=11，空窗口=839
+正在读取 Recon-PortScan.pcap
+  总帧数=831,856，覆盖窗口=298，有帧窗口=50，空窗口=248
+正在读取 DDoS-SYN_Flood.pcap
+  总帧数=26,597,011，覆盖窗口=796，有帧窗口=13，空窗口=783
+正在读取 DDoS-UDP_Flood.pcap
+  总帧数=26,653,551，覆盖窗口=16，有帧窗口=10，空窗口=6
+时间分布表已写入 records/pcap_frames_by_5min.csv

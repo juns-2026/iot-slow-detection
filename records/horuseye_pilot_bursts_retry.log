@@ -1,0 +1,13 @@
+开始转换 benign_train_10s.pcap
+1333 packets read, 0 packets not written to CSV
+finish the file results/horuseye/pilot/benign_train_10s_decoded.csv
+Traceback (most recent call last):
+  File "/home/p4/experiments/iot_slow_detection/scripts/horuseye_pilot_bursts.py", line 74, in <module>
+    extract(str(decoded_csv), str(burst_csv), 1, True, Counter(), 14)
+  File "/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py", line 121, in extract_flow_size_burst
+    df_data = add_server_port(df_data, open_source=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/p4/experiments/HorusEye-v1.0.1/pcap_process/extract_flow_size.py", line 26, in add_server_port
+    src_port = int(df_data.at[i, '5-tuple'].split(',')[1].replace(" ", ""))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'np.int64(56891)'

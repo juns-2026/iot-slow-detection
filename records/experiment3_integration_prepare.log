@@ -1,0 +1,275 @@
+===== 原始特征提取逻辑 =====
+    end = int(datetime.fromisoformat(end_text).timestamp()) * NS
+    cut = start + (end - start) * 4 // 5
+
+    cohorts = [{}, {}]
+
+    for src, sport, dst, dport, first in rows:
+        key = (src, sport, dst, dport)
+        group = int(first >= cut)
+
+        if key in cohorts[group]:
+            raise ValueError("五元组重复")
+
+        # 用五元组作为统计记录标识，便于逐流关联。
+        cohorts[group][key] = key
+
+    if set(cohorts[0]) & set(cohorts[1]):
+        raise ValueError("两个内部时间段出现重复样本")
+
+    return start, cut, end, cohorts
+
+
+class Prefix:
+    def __init__(self, now, deadline):
+        self.first = now
+        self.last = now
+        self.deadline = deadline
+        self.count = 0
+        self.total = 0
+        self.minimum = None
+        self.maximum = 0
+        self.flags = [0, 0, 0, 0]
+
+    def add(self, now, length, flags):
+        # 只使用判定时刻之前已经到达的数据。
+        if now >= self.deadline:
+            return
+
+        self.last = now
+        self.count += 1
+        self.total += length
+
+        if self.minimum is None:
+            self.minimum = length
+        else:
+            self.minimum = min(self.minimum, length)
+
+        self.maximum = max(self.maximum, length)
+
+        # SYN、ACK、FIN、RST，保持实验二的计数方式。
+        for i, bit in enumerate((2, 16, 1, 4)):
+            self.flags[i] += int(bool(flags & bit))
+
+    def features(self):
+        duration = self.last - self.first
+
+        if self.count == 1:
+            iat = -1.0
+        else:
+            iat = duration / (1000.0 * (self.count - 1))
+
+        return [
+            self.count, self.total,
+            self.minimum, self.maximum,
+            duration, iat,
+            *self.flags, 6
+        ]
+
+
+def process(pcap):
+    start, cut, end, cohorts = load_cohorts(pcap)
+
+    probes = [
+        Probe(start, cut, cohorts[0]),
+        Probe(cut, end, cohorts[1])
+    ]
+
+    prefixes = [{}, {}]
+    previous = start
+
+    print(f"\n开始读取 {pcap}", flush=True)
+    print(f"拟合段原流数 {len(cohorts[0]):,}")
+    print(f"验证段原流数 {len(cohorts[1]):,}")
+
+    with closing(RawPcapReader(str(RAW / pcap))) as reader:
+        if reader.linktype != 1:
+            raise ValueError("抓包链路类型异常")
+
+        scale = 1 if reader.nano else 1000
+
+        for number, (raw, meta) in enumerate(reader, 1):
+
+            if number % 200000 == 0:
+                print(f"已扫描 {number:,} 帧", flush=True)
+
+            now = int(meta.sec) * NS + int(meta.usec) * scale
+
+            if not start <= now < end:
+                continue
+
+            if now < previous:
+                raise ValueError("抓包时间顺序异常")
+
+            previous = now
+
+            try:
+                ip = dpkt.ethernet.Ethernet(raw).data
+            except (dpkt.UnpackError, ValueError):
+                continue
+
+            if not isinstance(ip, dpkt.ip.IP):
+                continue
+
+            if ip.mf or ip.offset:
+                continue
+
+            tcp = ip.data
+
+            if not isinstance(tcp, dpkt.tcp.TCP):
+                continue
+
+            key = (
+                inet_ntoa(ip.src), tcp.sport,
+                inet_ntoa(ip.dst), tcp.dport
+            )
+
+            group = int(now >= cut)
+            probe = probes[group]
+
+            seen_before = key in probe.seen
+
+            # 所有TCP通信都更新状态。
+            probe.add(now, key, tcp.flags, bool(tcp.data))
+
+            # 首次安排观测时，同时建立单流特征记录。
+            if not seen_before and key in probe.seen:
+                offset = now + AGE - probe.start
+                deadline = (
+                    probe.start + (offset + STEP - 1) // STEP * STEP
+                )
+
+                if deadline < probe.end:
+                    prefixes[group][key] = Prefix(now, deadline)
+
+            prefix = prefixes[group].get(key)
+
+            if prefix is not None:
+                prefix.add(now, meta.wirelen, tcp.flags)
+
+    label = int(pcap == "DDoS-SlowLoris.pcap")
+    target = OUT / f"{Path(pcap).stem}_paired.csv"
+    temp = target.with_suffix(".csv.tmp")
+
+    with temp.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+
+        writer.writerow([
+            "role", "label",
+            "src_ip", "src_port", "dst_ip", "dst_port",
+            "first_ns", "decision_ns",
+            "packet_count", "frame_bytes_total",
+            "min_frame_bytes", "max_frame_bytes",
+            "duration_ns", "iat_mean_us",
+            "syn_count", "ack_count", "fin_count",
+            "rst_count", "protocol_id",
+            "source_long_sparse_count"
+        ])
+===== 测试集关联逻辑 =====
+        return
+    if sys.argv[1:]:
+        raise SystemExit('只接受 --check 或不加参数')
+    from build_experiment3_paired_features import Prefix, read_db, RawPcapReader, dpkt, RAW
+    frames_expected=[902086,434760,188355]
+    tables,loads,coverage=[],[],[]
+    for label,name in enumerate(NAMES):
+        rows=plan[(plan.source_pcap==name)&(plan.split=='test')].sort_values('start_utc_inclusive')
+        assert len(rows)==1+label
+        segments=[]
+        for j,r in enumerate(rows.itertuples(),1):
+            a,b=r.start_utc_inclusive,r.end_utc_exclusive
+            start,end=pd.Timestamp(a).value,pd.Timestamp(b).value
+            with read_db('reviewed_flows.sqlite') as db:
+                records=db.execute("""SELECT src_ip,src_port,dst_ip,dst_port,protocol FROM reviewed_flows
+                WHERE split='test' AND source_pcap=? AND start_utc=? AND end_utc=?""",(name,a,b)).fetchall()
+            assert len(records)==[32565,22965,1050][label+j-1]
+            groups={tuple(x[:4]):('candidate' if label else 'normal') for x in records if x[4]=='TCP'}
+            assert len(groups)==sum(x[4]=='TCP' for x in records)
+            if label:
+                involved={ip for s,_,d,_ in groups for ip in (s,d)}
+                with read_db('DDoS-SlowLoris.sqlite') as db:
+                    for k in db.execute("""SELECT src_ip,src_port,dst_ip,dst_port FROM flows
+                        WHERE split='test' AND start_utc=? AND end_utc=? AND protocol='TCP'""",(a,b)):
+                        if k[0] not in involved and k[2] not in involved:
+                            assert k not in groups
+                            groups[k]='background'
+            assert int(r.frame_count)==frames_expected[label+j-1]
+            segments.append(dict(start=start,end=end,groups=groups,events=[],prefix={},seen=set(),
+                                 count=0,expected=int(r.frame_count),prev=start,segment=j))
+        print('读取',name,flush=True)
+        with closing(RawPcapReader(str(RAW/name))) as reader:
+            assert reader.linktype==1
+            for i,(raw,meta) in enumerate(reader,1):
+                if i%250000==0:
+                    print(f'{name} 已扫描 {i:,} 帧',flush=True)
+                t=int(meta.sec)*NS+int(meta.usec)*(1 if reader.nano else 1000)
+                seg=segments[-1] if t>=segments[-1]['start'] else segments[0]
+                if not seg['start']<=t<seg['end']:
+                    continue
+                seg['count']+=1
+                assert t>=seg['prev']
+                seg['prev']=t
+                try:
+                    ip=dpkt.ethernet.Ethernet(raw).data
+                except (dpkt.UnpackError,ValueError):
+                    continue
+                if not isinstance(ip,dpkt.ip.IP) or ip.mf or ip.offset or not isinstance(ip.data,dpkt.tcp.TCP):
+                    continue
+                tcp=ip.data
+                k=(inet_ntoa(ip.src),tcp.sport,inet_ntoa(ip.dst),tcp.dport)
+                if tcp.flags&2 and not tcp.flags&16:
+                    seg['events'].append((t,k))
+                    if k in seg['groups'] and k not in seg['seen']:
+                        seg['seen'].add(k)
+                        deadline=decision(t,seg['start'])
+                        if deadline<seg['end']:
+                            seg['prefix'][k]=Prefix(t,deadline)
+                if k in seg['prefix']:
+                    seg['prefix'][k].add(t,meta.wirelen,tcp.flags)
+        for seg in segments:
+            assert seg['count']==seg['expected']
+            groups=seg['groups']
+            for group in sorted(set(groups.values())):
+                keys={k for k,v in groups.items() if v==group}
+                observed=len(keys.intersection(seg['prefix']))
+                missing=len(keys-seg['seen'])
+                coverage.append(dict(group=group,segment=seg['segment'],tcp=len(keys),observed=observed,
+                                     no_syn=missing,near_end=len(keys)-missing-observed))
+            df=pd.DataFrame([[groups[k],seg['segment'],*k,x.first,x.deadline,*x.features()]
+                for k,x in seg['prefix'].items()],columns=['group','segment',*KEY,'first_ns','decision_ns',*FEATURES])
+            table,load=score(model,seg['start'],seg['end'],df,seg['events'])
+            tables.append(table)
+            loads.extend(dict(pcap=name,segment=seg['segment'],frames=seg['count'],**m) for m in load)
+            print('帧数与事件关联通过',name,seg['segment'],seg['count'],len(df),flush=True)
+    allrows=pd.concat(tables,ignore_index=True)
+    report=[]
+    for group,g in allrows.groupby('group'):
+        for segment,x in [('all',g),*g.groupby('segment')]:
+            for m,*_ in MODES:
+                hit=int(x[m].sum())
+                lost=x.loc[x.unlimited==1,m+'_status']
+                report.append(dict(group=group,segment=segment,method=m,n=len(x),alerts=hit,
+                    rate_pct=round(100*hit/len(x),4),lost_gate=int((lost==1).sum()),lost_full=int((lost==2).sum())))
+    OUT.mkdir(exist_ok=True)
+    for filename,x in [('coverage.csv',pd.DataFrame(coverage)),('summary.csv',pd.DataFrame(report)),
+                       ('occupancy.csv',pd.DataFrame(loads)),('predictions.csv.gz',allrows)]:
+        tmp=OUT/('tmp_'+filename)
+        x.to_csv(tmp,index=False,lineterminator='\n')
+        tmp.replace(OUT/filename)
+        if filename in ('coverage.csv','summary.csv'):
+            print(x.to_string(index=False))
+    print('已保存',OUT)
+if __name__=='__main__':
+    run()
+===== Mininet运行环境 =====
+Mininet Python接口正常
+===== 回放工具 =====
+/usr/bin/tcpdump
+/usr/local/bin/simple_switch
+/usr/local/bin/simple_switch_CLI
+===== 当前磁盘空间 =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        59G   53G  3.6G  94% /
+===== Tofino容器状态 =====
+CONTAINER ID   IMAGE                   COMMAND       CREATED       STATUS                    PORTS     NAMES
+7ccdda013f71   p4studio-ubuntu:22.04   "/bin/bash"   5 weeks ago   Exited (255) 5 days ago             p4studio-build

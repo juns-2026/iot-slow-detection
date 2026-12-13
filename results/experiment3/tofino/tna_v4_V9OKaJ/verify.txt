@@ -1,0 +1,5 @@
+Slot predicate 65536 and opcode predicate 256 checked
+V3 compiler context matches 6048 votes and 3456 threshold vectors
+stats_guard 7301a33f217da340
+joint_steps dff2b0916e6e59bf
+joint_lookup d290ede61b4b39c9

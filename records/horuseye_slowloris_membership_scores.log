@@ -1,0 +1,9 @@
+训练通过 | 协议 6 | 正常突发 207,900
+训练通过 | 协议 17 | 正常突发 178,052
+candidate | 告警 45,432/51,863 = 87.60%
+reviewed_connection_reverse_only | 告警 9,720/29,628 = 32.81%
+touches_reviewed_sender | 告警 304/831 = 36.58%
+touches_reviewed_target | 告警 417/866 = 48.15%
+outside_reviewed_sender_and_target | 告警 5,074/25,592 = 19.83%
+candidate_plus_reviewed_reverse | 告警 55,152/81,491 = 67.68%
+已保存 results/horuseye/slowloris_membership_audit/scores_by_membership.csv

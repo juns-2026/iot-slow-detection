@@ -1,0 +1,46 @@
+util.p4(45): [--Wwarn=unused] warning: parser 'TofinoEgressParser' is unused
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Wwarn=unused] warning: control 'BypassEgress' is unused
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+util.p4(45): [--Winfo=removed] info: removing parser 'TofinoEgressParser'
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Winfo=removed] info: removing control 'BypassEgress'
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+stats_fixed.p4(9855): [--Werror=unsupported] error: sub: action spanning multiple stages. Operations on operand 3 ($tmp22[0..31]) in action stats_fixed9855 require multiple stages for a single action. We currently support only single stage actions. Please rewrite the action to be a single stage action.
+            d0=c0-h.ev.elapsed_us;
+               ^^^^^^^^^^^^^^^^^^
+stats_fixed.p4(9855)
+            d0=c0-h.ev.elapsed_us;
+              ^
+stats_fixed.p4(9856): [--Werror=unsupported] error: sub: action spanning multiple stages. Operations on operand 3 ($tmp23[0..31]) in action stats_fixed9855 require multiple stages for a single action. We currently support only single stage actions. Please rewrite the action to be a single stage action.
+            d1=c1-h.ev.elapsed_us;
+               ^^^^^^^^^^^^^^^^^^
+stats_fixed.p4(9855)
+            d0=c0-h.ev.elapsed_us;
+              ^
+stats_fixed.p4(9857): [--Werror=unsupported] error: sub: action spanning multiple stages. Operations on operand 3 ($tmp24[0..31]) in action stats_fixed9855 require multiple stages for a single action. We currently support only single stage actions. Please rewrite the action to be a single stage action.
+            d2=c2-h.ev.elapsed_us;
+               ^^^^^^^^^^^^^^^^^^
+stats_fixed.p4(9855)
+            d0=c0-h.ev.elapsed_us;
+              ^
+stats_fixed.p4(9858): [--Werror=unsupported] error: sub: action spanning multiple stages. Operations on operand 3 ($tmp25[0..31]) in action stats_fixed9855 require multiple stages for a single action. We currently support only single stage actions. Please rewrite the action to be a single stage action.
+            d3=c3-h.ev.elapsed_us;
+               ^^^^^^^^^^^^^^^^^^
+stats_fixed.p4(9855)
+            d0=c0-h.ev.elapsed_us;
+              ^
+stats_fixed.p4(9859): [--Werror=unsupported] error: sub: action spanning multiple stages. Operations on operand 3 ($tmp26[0..31]) in action stats_fixed9855 require multiple stages for a single action. We currently support only single stage actions. Please rewrite the action to be a single stage action.
+            d4=c4-h.ev.elapsed_us;
+               ^^^^^^^^^^^^^^^^^^
+stats_fixed.p4(9855)
+            d0=c0-h.ev.elapsed_us;
+              ^
+
+5 errors, 2 warnings generated.
+
+Skipping assembler, assembly file is empty

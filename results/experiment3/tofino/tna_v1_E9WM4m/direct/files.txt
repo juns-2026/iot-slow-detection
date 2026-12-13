@@ -1,0 +1,8 @@
+0 direct/pipe/logs/parser.log
+2 direct/rc
+58359 direct/direct.p4pp
+171997 direct/bfrt.json
+0 direct/manifest.json
+323 direct/events.json
+4105366 direct/frontend-ir.json
+0 direct/files.txt

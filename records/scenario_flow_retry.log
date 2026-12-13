@@ -1,0 +1,9 @@
+Collecting dpkt==1.9.8
+  Downloading dpkt-1.9.8-py3-none-any.whl.metadata (1.7 kB)
+Downloading dpkt-1.9.8-py3-none-any.whl (194 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 195.0/195.0 kB 1.9 MB/s eta 0:00:00
+Installing collected packages: dpkt
+Successfully installed dpkt-1.9.8
+读取 DictionaryBruteForce.pcap
+逐流核对通过 | 10,405 帧 | 纳入 9,854 帧 | 跳过 551 帧 | 1,703 条单向流
+样本数统计表：results/scenario_flow_features/pilot/sample_counts.csv

@@ -1,0 +1,254 @@
+===== 1. 决策树模块文件 =====
+/home/p4/experiments/Planter/src/models/DT/readme.md
+/home/p4/experiments/Planter/src/models/DT/Type_1/dedicated_p4.py
+/home/p4/experiments/Planter/src/models/DT/Type_1/readme.md
+/home/p4/experiments/Planter/src/models/DT/Type_1/table_generator.py
+/home/p4/experiments/Planter/src/models/DT/Type_1_xsa/dedicated_p4.py
+/home/p4/experiments/Planter/src/models/DT/Type_1_xsa/readme.md
+/home/p4/experiments/Planter/src/models/DT/Type_1_xsa/table_generator.py
+/home/p4/experiments/Planter/src/models/DT/Type_2/dedicated_p4.py
+/home/p4/experiments/Planter/src/models/DT/Type_2/readme.md
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py
+/home/p4/experiments/Planter/src/models/DT/Type_3/dedicated_p4.py
+/home/p4/experiments/Planter/src/models/DT/Type_3/readme.md
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py
+/home/p4/experiments/Planter/src/models/DT/Type_4/dedicated_p4.py
+/home/p4/experiments/Planter/src/models/DT/Type_4/readme.md
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py
+/home/p4/experiments/Planter/src/models/DT/Type_5/dedicated_p4.py
+/home/p4/experiments/Planter/src/models/DT/Type_5/readme.md
+/home/p4/experiments/Planter/src/models/DT/Type_5/table_generator.py
+/home/p4/experiments/Planter/src/models/DT/Type_depth_based_bmv2_only/dedicated_p4.py
+/home/p4/experiments/Planter/src/models/DT/Type_depth_based_bmv2_only/readme.md
+/home/p4/experiments/Planter/src/models/DT/Type_depth_based_bmv2_only/table_generator.py
+/home/p4/experiments/Planter/src/models/DT/Type_DM/dedicated_p4.py
+/home/p4/experiments/Planter/src/models/DT/Type_DM/readme.md
+/home/p4/experiments/Planter/src/models/DT/Type_DM/table_generator.py
+/home/p4/experiments/Planter/src/models/DT/Type_EB/dedicated_p4.py
+/home/p4/experiments/Planter/src/models/DT/Type_EB/readme.md
+/home/p4/experiments/Planter/src/models/DT/Type_EB/table_generator.py
+===== 2. 支持的目标平台 =====
+total 32K
+drwxrwxr-x 5 p4 p4 4.0K Dec 12 06:28 alveo_u280
+drwxrwxr-x 4 p4 p4 4.0K Dec 12 06:28 bmv2
+drwxrwxr-x 4 p4 p4 4.0K Dec 12 06:28 bmv2_DPU
+drwxrwxr-x 3 p4 p4 4.0K Dec 12 06:28 dpdk
+drwxrwxr-x 3 p4 p4 4.0K Dec 12 06:28 NVIDIA_Spectrum
+-rw-rw-r-- 1 p4 p4  136 Dec 12 06:28 readme.md
+drwxrwxr-x 3 p4 p4 4.0K Dec 12 06:28 t4p4s
+drwxrwxr-x 3 p4 p4 4.0K Dec 12 06:28 Tofino
+===== 3. 支持的数据面架构 =====
+total 28K
+drwxrwxr-x 2 p4 p4 4.0K Dec 12 06:28 mtpsa_users
+drwxrwxr-x 2 p4 p4 4.0K Dec 12 06:28 psa
+-rw-rw-r-- 1 p4 p4  139 Dec 12 06:28 readme.md
+drwxrwxr-x 2 p4 p4 4.0K Dec 12 06:28 spectrum
+drwxrwxr-x 2 p4 p4 4.0K Dec 12 06:28 tna
+drwxrwxr-x 2 p4 p4 4.0K Dec 12 06:28 v1model
+drwxrwxr-x 2 p4 p4 4.0K Dec 12 06:28 xsa
+===== 4. 决策树转换函数 =====
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:26:from sklearn.linear_model import LogisticRegression
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:27:from sklearn.model_selection import train_test_split
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:28:from sklearn.preprocessing import LabelEncoder
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:29:from sklearn.neighbors import KNeighborsClassifier
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:30:from sklearn import svm
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:31:from sklearn import metrics
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:32:from sklearn.tree import _tree
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:33:from sklearn.tree import DecisionTreeClassifier
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:36:from sklearn.metrics import *
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:41:from sklearn.metrics import *
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:47:def get_lineage(tree, feature_names, file):
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:94:def print_tree(tree, feature_names):
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:120:def ten_to_bin(num, count):
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:130:def find_feature_split(model, tree_index, num_features):
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:167:def generate_feature_tables(split, num_features,feature_max, table):
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:181:def find_classification(textfile, feature_split, num_features):
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:236:def find_path_for_leaf_nodes(feature_n, classfication, num_features):
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:248:def generate_code_table_for_path(table, leaf_path, code_dict, feature_num, num_features, count):
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:264:def generate_code_table(table, path_to_leaf, num_features):
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:271:def generate_table(model, tree_index, num_features, g_table, feature_max):
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:287:def run_model(train_X, train_y, test_X, test_y, used_features):
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:413:def test_tables(sklearn_test_y, test_X, test_y):
+/home/p4/experiments/Planter/src/models/DT/Type_4/table_generator.py:498:def resource_prediction():
+/home/p4/experiments/Planter/src/models/DT/Type_4/dedicated_p4.py:19:def load_config(fname):
+/home/p4/experiments/Planter/src/models/DT/Type_4/dedicated_p4.py:39:def add_model_intro(fname, config):
+/home/p4/experiments/Planter/src/models/DT/Type_4/dedicated_p4.py:73:def separate_metadata(fname, config):
+/home/p4/experiments/Planter/src/models/DT/Type_4/dedicated_p4.py:88:def separate_logics(fname, config):
+/home/p4/experiments/Planter/src/models/DT/Type_4/dedicated_p4.py:96:def separate_tables(fname, config):
+/home/p4/experiments/Planter/src/models/DT/Type_4/dedicated_p4.py:151:def ten_to_bin(num,count):
+/home/p4/experiments/Planter/src/models/DT/Type_4/dedicated_p4.py:159:def create_tables(Planter_config):
+/home/p4/experiments/Planter/src/models/DT/Type_4/dedicated_p4.py:209:def create_tables_Commend(fname, config):
+/home/p4/experiments/Planter/src/models/DT/Type_4/dedicated_p4.py:240:def create_load_tables(fname, fjson, config, Planter_config, file_name):
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:25:from sklearn.linear_model import LogisticRegression
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:26:from sklearn.model_selection import train_test_split
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:27:from sklearn.preprocessing import LabelEncoder
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:28:from sklearn.neighbors import KNeighborsClassifier
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:29:from sklearn import svm
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:30:from sklearn import metrics
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:31:from sklearn.tree import _tree
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:32:from sklearn.tree import DecisionTreeClassifier
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:35:from sklearn.metrics import *
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:40:from sklearn.metrics import *
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:45:def get_lineage(tree, feature_names, file):
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:92:def print_tree(tree, feature_names):
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:117:def ten_to_bin(num, count):
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:127:def find_feature_split(model, tree_index, num_features):
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:162:def generate_feature_tables(split, num_features,feature_max, table):
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:176:def find_classification(textfile, feature_split, num_features):
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:227:def find_path_for_leaf_nodes(feature_n, classfication, num_features):
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:239:def generate_code_table_for_path(table, leaf_path, code_dict, feature_num, num_features, count):
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:255:def generate_code_table(table, path_to_leaf, num_features):
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:262:def generate_table(model, tree_index, num_features, g_table, feature_max):
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:275:def run_model(train_X, train_y, test_X, test_y, used_features):
+/home/p4/experiments/Planter/src/models/DT/Type_2/table_generator.py:385:def test_tables(sklearn_test_y, test_X, test_y):
+/home/p4/experiments/Planter/src/models/DT/Type_2/dedicated_p4.py:18:def load_config(fname):
+/home/p4/experiments/Planter/src/models/DT/Type_2/dedicated_p4.py:37:def add_model_intro(fname, config):
+/home/p4/experiments/Planter/src/models/DT/Type_2/dedicated_p4.py:71:def separate_metadata(fname, config):
+/home/p4/experiments/Planter/src/models/DT/Type_2/dedicated_p4.py:79:def separate_logics(fname, config):
+/home/p4/experiments/Planter/src/models/DT/Type_2/dedicated_p4.py:87:def separate_tables(fname, config):
+/home/p4/experiments/Planter/src/models/DT/Type_2/dedicated_p4.py:141:def create_tables(Planter_config):
+/home/p4/experiments/Planter/src/models/DT/Type_2/dedicated_p4.py:185:def create_tables_Commend(fname, config):
+/home/p4/experiments/Planter/src/models/DT/Type_2/dedicated_p4.py:209:def create_load_tables(fname, fjson, config, Planter_config, file_name):
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:26:from sklearn.linear_model import LogisticRegression
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:27:from sklearn.model_selection import train_test_split
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:28:from sklearn.preprocessing import LabelEncoder
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:29:from sklearn.neighbors import KNeighborsClassifier
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:30:from sklearn import svm
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:31:from sklearn import metrics
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:32:from sklearn.tree import _tree
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:33:from sklearn.tree import DecisionTreeClassifier
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:36:from sklearn.metrics import *
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:41:from sklearn.metrics import *
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:46:def get_lineage(tree, feature_names, file):
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:93:def print_tree(tree, feature_names):
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:119:def ten_to_bin(num, count):
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:129:def find_feature_split(model, tree_index, num_features):
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:166:def generate_feature_tables(split, num_features,feature_max, table):
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:180:def find_classification(textfile, feature_split, num_features):
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:235:def find_path_for_leaf_nodes(feature_n, classfication, num_features):
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:247:def generate_code_table_for_path(table, leaf_path, code_dict, feature_num, num_features, count):
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:263:def generate_code_table(table, path_to_leaf, num_features):
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:270:def generate_table(model, tree_index, num_features, g_table, feature_max):
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:286:def run_model(train_X, train_y, test_X, test_y, used_features):
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:412:def test_tables(sklearn_test_y, test_X, test_y):
+/home/p4/experiments/Planter/src/models/DT/Type_3/table_generator.py:496:def resource_prediction():
+/home/p4/experiments/Planter/src/models/DT/Type_3/dedicated_p4.py:18:def load_config(fname):
+/home/p4/experiments/Planter/src/models/DT/Type_3/dedicated_p4.py:37:def add_model_intro(fname, config):
+/home/p4/experiments/Planter/src/models/DT/Type_3/dedicated_p4.py:71:def separate_metadata(fname, config):
+/home/p4/experiments/Planter/src/models/DT/Type_3/dedicated_p4.py:86:def separate_logics(fname, config):
+/home/p4/experiments/Planter/src/models/DT/Type_3/dedicated_p4.py:94:def separate_tables(fname, config):
+/home/p4/experiments/Planter/src/models/DT/Type_3/dedicated_p4.py:148:def ten_to_bin(num,count):
+/home/p4/experiments/Planter/src/models/DT/Type_3/dedicated_p4.py:156:def create_tables(Planter_config):
+/home/p4/experiments/Planter/src/models/DT/Type_3/dedicated_p4.py:206:def create_tables_Commend(fname, config):
+/home/p4/experiments/Planter/src/models/DT/Type_3/dedicated_p4.py:236:def create_load_tables(fname, fjson, config, Planter_config, file_name):
+/home/p4/experiments/Planter/src/models/DT/Type_1_xsa/table_generator.py:25:from sklearn.linear_model import LogisticRegression
+/home/p4/experiments/Planter/src/models/DT/Type_1_xsa/table_generator.py:26:from sklearn.model_selection import train_test_split
+/home/p4/experiments/Planter/src/models/DT/Type_1_xsa/table_generator.py:27:from sklearn.preprocessing import LabelEncoder
+/home/p4/experiments/Planter/src/models/DT/Type_1_xsa/table_generator.py:28:from sklearn.neighbors import KNeighborsClassifier
+/home/p4/experiments/Planter/src/models/DT/Type_1_xsa/table_generator.py:29:from sklearn import svm
+/home/p4/experiments/Planter/src/models/DT/Type_1_xsa/table_generator.py:30:from sklearn import metrics
+grep: write error: Broken pipe
+===== 5. 安装脚本内容 =====
+#!/bin/bash
+# =============================================================================
+# Planter + P4Pi + DPDK Setup Script
+# GSoC 2026 — Project 3.3
+# =============================================================================
+# One-command setup for running Planter with the p4c-dpdk target on P4Pi.
+#
+# Usage:
+#   chmod +x setup.sh && ./setup.sh
+#
+# Tested on: P4Pi SIGCOMM2022 image, Raspberry Pi 4 (4GB/8GB), Python 3.9
+# =============================================================================
+
+set -e
+
+PLANTER_DIR="$HOME/Planter"
+PIPELINE_BUILD_DIR="$HOME/dpdk_pipeline_build"
+
+echo "========================================================"
+echo " Planter + P4Pi + DPDK Setup"
+echo "========================================================"
+echo ""
+
+# Step 1 — System packages
+echo "[1/6] Installing system packages..."
+sudo apt-get update -q
+sudo apt-get install -y mininet openvswitch-switch --fix-missing
+echo "      OK"
+echo ""
+
+# Step 2 — Python dependencies
+echo "[2/6] Installing Python dependencies..."
+pip3 install scikit-learn numpy pandas scapy xgboost matplotlib \
+             joblib pydotplus packaging jsonschema seaborn tqdm \
+             ipython wget category_encoders 2>/dev/null
+sudo pip3 install numpy scikit-learn  # also needed under sudo for mininet
+echo "      OK"
+echo ""
+
+# Step 3 — Build dpdk-pipeline binary
+echo "[3/6] Building dpdk-pipeline binary..."
+if [ ! -f "$PIPELINE_BUILD_DIR/build/pipeline" ]; then
+    cp -r /usr/share/dpdk/examples/pipeline "$PIPELINE_BUILD_DIR"
+    cd "$PIPELINE_BUILD_DIR"
+
+    # Fix n_pkts_max uninitialized bug in DPDK 20.11 sample app
+    if ! grep -q "n_pkts_max = 0" cli.c; then
+        sed -i '/params.file_name = tokens\[t0 + 2\];/a\                params.n_pkts_max = 0;' cli.c
+    fi
+
+    make
+    echo "      OK — binary at $PIPELINE_BUILD_DIR/build/pipeline"
+else
+    echo "      Already built — skipping"
+fi
+echo ""
+
+# Step 4 — Planter git setup
+echo "[4/6] Configuring Planter git..."
+cd "$PLANTER_DIR"
+git config core.autocrlf input
+echo "      OK"
+echo ""
+
+# Step 5 — Fix BMv2 Makefile Python path
+echo "[5/6] Applying P4Pi compatibility fixes..."
+MAKEFILE="$PLANTER_DIR/src/targets/bmv2/software/utils/Makefile"
+if grep -q "python3.12" "$MAKEFILE"; then
+    sed -i 's|/usr/local/lib/python3.12/site-packages|/usr/lib/python3/dist-packages|g' "$MAKEFILE"
+    echo "      Fixed python3.12 path in BMv2 Makefile"
+fi
+
+# Disable t4p4s service that conflicts with port 50051
+sudo systemctl stop t4p4s 2>/dev/null || true
+sudo systemctl disable t4p4s 2>/dev/null || true
+echo "      Disabled t4p4s service (port 50051 conflict)"
+echo ""
+
+echo "========================================================"
+echo " Setup complete!"
+echo ""
+echo " To run flow classification (Decision Tree on DPDK):"
+echo "   cd ~/Planter && python3 Planter.py"
+echo ""
+echo " To run anomaly detection (Random Forest on DPDK):"
+echo "   cd ~/Planter"
+echo "   python3 -c \"import json; c=json.load(open('src/configs/Planter_config.json')); c['model config']['model']='RF'; json.dump(c,open('src/configs/Planter_config.json','w'),indent=4)\""
+echo "   PLANTER_FORCE_GENERATE_ENTRIES=1 python3 Planter.py"
+echo ""
+echo " See examples/ for full documentation."
+echo "========================================================"===== 6. 已有Python模型相关代码 =====
+scripts/slot_test_v1.py:8:from replay_slots import DATA, KEY, NS, FEATURES, simulate, with_counts, DecisionTreeClassifier
+scripts/slot_test_v1.py:20:    alarms=model.predict(table[FEATURES]).astype(bool)
+scripts/slot_test_v1.py:49:    model=DecisionTreeClassifier(max_depth=5,class_weight='balanced',random_state=42).fit(fit[FEATURES],fit.label)
+scripts/slot_test_v1.py:140:                for k,x in seg['prefix'].items()],columns=['group','segment',*KEY,'first_ns','decision_ns',*FEATURES])
+scripts/replay_slots.py:8:from sklearn.tree import DecisionTreeClassifier
+scripts/replay_slots.py:14:FEATURES = ("packet_count frame_bytes_total min_frame_bytes max_frame_bytes duration_ns "
+scripts/replay_slots.py:113:    model = DecisionTreeClassifier(max_depth=5,class_weight="balanced",random_state=42)
+scripts/replay_slots.py:114:    model.fit(fit[FEATURES],fit.label)
+scripts/replay_slots.py:131:        alarms = model.predict(frame[FEATURES]).astype(bool)
+===== 7. P4标准头文件 =====
+/usr/local/share/p4c/p4include/core.p4
+/usr/local/share/p4c/p4include/v1model.p4

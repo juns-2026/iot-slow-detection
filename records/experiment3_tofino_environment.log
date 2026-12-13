@@ -1,0 +1,67 @@
+===== 启动原有P4 Studio容器 =====
+p4studio-build
+===== 检查运行状态 =====
+CONTAINER ID   IMAGE                   COMMAND       CREATED       STATUS                  PORTS     NAMES
+7ccdda013f71   p4studio-ubuntu:22.04   "/bin/bash"   5 weeks ago   Up Less than a second             p4studio-build
+===== 检查Tofino编译环境 =====
+===== 编译器路径 =====
+/open-p4studio/install/bin/bf-p4c
+===== 编译器版本 =====
+p4c 1.2.5.17 (SHA:  BUILD: Release)
+===== SDE环境变量 =====
+SDE=/open-p4studio
+SDE_INSTALL=/open-p4studio/install
+===== 之前的CMS程序 =====
+total 80K
+drwxr-xr-x 11 root root 4.0K Nov 29 12:27 .
+drwxrwxr-x 14 1000 1000 4.0K Nov 15 15:45 ..
+drwxr-xr-x  4 root root 4.0K Nov 29 12:23 cms_d4_scan_1LQDDc
+drwxr-xr-x  7 root root 4.0K Nov 29 12:25 cms_min_scan_3hstmxb6
+drwxr-xr-x  7 root root 4.0K Nov 29 12:27 cms_min_scan_4nxtobtk
+-rw-r--r--  1 1000 1000 7.6K Nov 15 16:35 cms_tna.p4
+-rw-r--r--  1 root root 1.7K Nov 15 16:39 cms_tna_d2_w1024_compile.log
+-rw-rw-r--  1 1000 1000 5.6K Nov 22 08:17 cms_tna_d2_w65536.p4
+-rw-r--r--  1 root root 1.8K Nov 22 08:36 cms_tna_d2_w65536_compile.log
+-rw-r--r--  1 1000 1000 8.3K Nov 22 07:58 cms_tna_d3_w1024.p4
+drwxr-xr-x  2 root root 4.0K Nov 15 15:46 common
+drwxr-xr-x  4 root root 4.0K Nov 29 11:35 d3_w1024_hash10_5xiJ9w
+drwxr-xr-x  4 root root 4.0K Nov 29 12:15 d3_w1024_min_exact_kwjYuM
+drwxr-xr-x  4 root root 4.0K Nov 29 11:51 d3_w1024_min_gcKGEB
+drwxr-xr-x  4 root root 4.0K Nov 29 11:54 d3_w1024_min_msb_4hN6Lj
+drwxr-xr-x  4 root root 4.0K Nov 29 12:20 d3_w65536_split_6AikNW
+===== 之前的CMS编译结果 =====
+total 2.4M
+drwxr-xr-x 3 root root 4.0K Nov 15 16:39 .
+drwxr-xr-x 4 root root 4.0K Nov 15 16:42 ..
+-rw-r--r-- 1 root root 167K Nov 15 16:39 bf-rt.json
+-rw-r--r-- 1 root root  57K Nov 15 16:39 cms_tna.p4pp
+-rw-r--r-- 1 root root  323 Nov 15 16:39 events.json
+-rw-r--r-- 1 root root 2.1M Nov 15 16:39 frontend-ir.json
+-rw-r--r-- 1 root root 5.5K Nov 15 16:39 manifest.json
+drwxr-xr-x 4 root root 4.0K Nov 15 16:39 pipe
+-rw-r--r-- 1 root root  30K Nov 15 16:39 source.json
+-rw-r--r-- 1 root root  12K Nov 15 16:39 stage_adv.log
+===== TNA架构头文件 =====
+/open-p4studio/install/share/p4c/p4include/tna.p4
+/open-p4studio/build/pkgsrc/p4-compilers/p4c/p4include/tna.p4
+/open-p4studio/pkgsrc/p4-compilers/p4c/backends/tofino/bf-p4c/p4include/tna.p4
+===== 容器磁盘空间 =====
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          59G   53G  3.5G  94% /
+===== 宿主机已有Tofino文件 =====
+/home/p4/experiments/tofino/results/cms_tna/d3_w65536_split_6AikNW/cms_tna_d3_w65536_split.p4
+/home/p4/experiments/tofino/results/cms_tna/d3_w1024_min_gcKGEB/cms_tna_d3_w1024_min.p4
+/home/p4/experiments/tofino/results/cms_tna/d3_w1024_hash10_5xiJ9w/cms_tna_d3_w1024_hash10.p4
+/home/p4/experiments/tofino/results/cms_tna/cms_d4_scan_1LQDDc/d4_w1024/cms_tna_d4_w1024.p4
+/home/p4/experiments/tofino/results/cms_tna/cms_d4_scan_1LQDDc/d4_w65536/cms_tna_d4_w65536.p4
+/home/p4/experiments/tofino/results/cms_tna/d3_w1024_min_msb_4hN6Lj/cms_tna_d3_w1024_min_msb.p4
+/home/p4/experiments/tofino/results/cms_tna/d3_w1024_min_exact_kwjYuM/cms_tna_d3_w1024_min_exact.p4
+/home/p4/experiments/tofino/cms_tna/cms_tna_d2_w65536.p4
+/home/p4/experiments/tofino/cms_tna/cms_tna.p4
+/home/p4/experiments/tofino/cms_tna/common/util.p4
+/home/p4/experiments/tofino/cms_tna/common/headers.p4
+/home/p4/experiments/tofino/cms_tna/cms_tna_d3_w1024.p4
+/home/p4/experiments/tofino/cms_tna/src/cms_bmv2_reference.p4
+===== 当前磁盘空间 =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        59G   53G  3.5G  94% /

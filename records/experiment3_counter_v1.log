@@ -1,0 +1,27 @@
+edge 8 计数达到门槛 3
+BenignTraffic1 4887 计数达到门槛 2879
+DDoS-SlowLoris1 24071 计数达到门槛 23727
+DDoS-SlowLoris2 1648 计数达到门槛 1458
+p4/bmv2/source_counter_v1.p4(14): [--Wwarn=unsupported] warning: Explicit transition to reject not supported on this target
+        transition select(h.eth.kind) { 16w0x88b5: read_event; default: reject; }
+                                                                        ^^^^^^
+P4 编译通过，开始隔离回放
+PASS case 0 8
+case 1 2000 / 4887
+case 1 4000 / 4887
+PASS case 1 4887
+case 2 2000 / 24071
+case 2 4000 / 24071
+case 2 6000 / 24071
+case 2 8000 / 24071
+case 2 10000 / 24071
+case 2 12000 / 24071
+case 2 14000 / 24071
+case 2 16000 / 24071
+case 2 18000 / 24071
+case 2 20000 / 24071
+case 2 22000 / 24071
+case 2 24000 / 24071
+PASS case 2 24071
+PASS case 3 1648
+PASS 30606 real events + 8 synthetic events

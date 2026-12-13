@@ -1,0 +1,27 @@
+util.p4(45): [--Wwarn=unused] warning: parser 'TofinoEgressParser' is unused
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Wwarn=unused] warning: control 'BypassEgress' is unused
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+joint_lookup.p4(282): [--Wwarn=unused] warning: 'c0' is unused
+    bit<32> c0; bit<32> c1; bit<32> c2; bit<32> c3; bit<32> c4;
+            ^^
+joint_lookup.p4(282): [--Wwarn=unused] warning: 'c1' is unused
+    bit<32> c0; bit<32> c1; bit<32> c2; bit<32> c3; bit<32> c4;
+                        ^^
+joint_lookup.p4(282): [--Wwarn=unused] warning: 'c2' is unused
+    bit<32> c0; bit<32> c1; bit<32> c2; bit<32> c3; bit<32> c4;
+                                    ^^
+joint_lookup.p4(282): [--Wwarn=unused] warning: 'c3' is unused
+    bit<32> c0; bit<32> c1; bit<32> c2; bit<32> c3; bit<32> c4;
+                                                ^^
+joint_lookup.p4(282): [--Wwarn=unused] warning: 'c4' is unused
+    bit<32> c0; bit<32> c1; bit<32> c2; bit<32> c3; bit<32> c4;
+                                                            ^^
+util.p4(45): [--Winfo=removed] info: removing parser 'TofinoEgressParser'
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Winfo=removed] info: removing control 'BypassEgress'
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^

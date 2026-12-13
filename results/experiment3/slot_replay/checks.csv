@@ -1,0 +1,5 @@
+pcap,role,events,matched,allocations,repeat_syn,released,remaining,mean_slots,p50_slots,p95_slots,p99_slots,peak_slots,peak_active_sources,peak_single_source_slots,peak_time_ns,gate_denied_events,full_events
+BenignTraffic.pcap,fit,35965,29337,31803,4162,31756,47,51.819,51,61,73,133,16,70,1665170014256371000,0,0
+BenignTraffic.pcap,validation,9300,6440,8343,957,8295,48,54.232,53,65,94,160,41,49,1665187574976305000,0,0
+DDoS-SlowLoris.pcap,fit,79565,59329,61368,18197,61368,0,286.303,38,1095,1749,2250,22,434,1667504969997701000,0,0
+DDoS-SlowLoris.pcap,validation,12048,9916,10381,1667,10381,0,193.712,205,311,684,724,20,153,1667506304875096000,0,0

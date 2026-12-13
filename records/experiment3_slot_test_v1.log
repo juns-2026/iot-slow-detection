@@ -1,0 +1,70 @@
+内部验证复现通过 BenignTraffic.pcap 6440 [36, 36, 6, 6]
+内部验证复现通过 DDoS-SlowLoris.pcap 9916 [9885, 9885, 9870, 9870]
+读取 BenignTraffic.pcap
+BenignTraffic.pcap 已扫描 250,000 帧
+BenignTraffic.pcap 已扫描 500,000 帧
+BenignTraffic.pcap 已扫描 750,000 帧
+BenignTraffic.pcap 已扫描 1,000,000 帧
+BenignTraffic.pcap 已扫描 1,250,000 帧
+BenignTraffic.pcap 已扫描 1,500,000 帧
+BenignTraffic.pcap 已扫描 1,750,000 帧
+BenignTraffic.pcap 已扫描 2,000,000 帧
+BenignTraffic.pcap 已扫描 2,250,000 帧
+BenignTraffic.pcap 已扫描 2,500,000 帧
+BenignTraffic.pcap 已扫描 2,750,000 帧
+BenignTraffic.pcap 已扫描 3,000,000 帧
+BenignTraffic.pcap 已扫描 3,250,000 帧
+BenignTraffic.pcap 已扫描 3,500,000 帧
+帧数与事件关联通过 BenignTraffic.pcap 1 902086 3438
+读取 DDoS-SlowLoris.pcap
+DDoS-SlowLoris.pcap 已扫描 250,000 帧
+DDoS-SlowLoris.pcap 已扫描 500,000 帧
+DDoS-SlowLoris.pcap 已扫描 750,000 帧
+DDoS-SlowLoris.pcap 已扫描 1,000,000 帧
+DDoS-SlowLoris.pcap 已扫描 1,250,000 帧
+DDoS-SlowLoris.pcap 已扫描 1,500,000 帧
+DDoS-SlowLoris.pcap 已扫描 1,750,000 帧
+DDoS-SlowLoris.pcap 已扫描 2,000,000 帧
+DDoS-SlowLoris.pcap 已扫描 2,250,000 帧
+帧数与事件关联通过 DDoS-SlowLoris.pcap 1 434760 22937
+帧数与事件关联通过 DDoS-SlowLoris.pcap 2 188355 1358
+     group  segment   tcp  observed  no_syn  near_end
+    normal        1  6456      3438    3018         0
+background        1  1050       471     579         0
+ candidate        1 22965     22466     499         0
+background        2   725       308     417         0
+ candidate        2  1050      1050       0         0
+     group segment         method     n  alerts  rate_pct  lost_gate  lost_full
+background     all      unlimited   779      19    2.4390          0          0
+background     all         all832   779      18    2.3107          0          1
+background     all gate_unlimited   779      12    1.5404          7          0
+background     all        gate768   779      12    1.5404          7          0
+background       1      unlimited   471      13    2.7601          0          0
+background       1         all832   471      12    2.5478          0          1
+background       1 gate_unlimited   471       8    1.6985          5          0
+background       1        gate768   471       8    1.6985          5          0
+background       2      unlimited   308       6    1.9481          0          0
+background       2         all832   308       6    1.9481          0          0
+background       2 gate_unlimited   308       4    1.2987          2          0
+background       2        gate768   308       4    1.2987          2          0
+ candidate     all      unlimited 23516   23493   99.9022          0          0
+ candidate     all         all832 23516   17217   73.2140          0       6276
+ candidate     all gate_unlimited 23516   23460   99.7619         33          0
+ candidate     all        gate768 23516   16147   68.6639         33       7313
+ candidate       1      unlimited 22466   22443   99.8976          0          0
+ candidate       1         all832 22466   16391   72.9591          0       6052
+ candidate       1 gate_unlimited 22466   22423   99.8086         20          0
+ candidate       1        gate768 22466   15382   68.4679         20       7041
+ candidate       2      unlimited  1050    1050  100.0000          0          0
+ candidate       2         all832  1050     826   78.6667          0        224
+ candidate       2 gate_unlimited  1050    1037   98.7619         13          0
+ candidate       2        gate768  1050     765   72.8571         13        272
+    normal     all      unlimited  3438      36    1.0471          0          0
+    normal     all         all832  3438      36    1.0471          0          0
+    normal     all gate_unlimited  3438      10    0.2909         26          0
+    normal     all        gate768  3438      10    0.2909         26          0
+    normal       1      unlimited  3438      36    1.0471          0          0
+    normal       1         all832  3438      36    1.0471          0          0
+    normal       1 gate_unlimited  3438      10    0.2909         26          0
+    normal       1        gate768  3438      10    0.2909         26          0
+已保存 results/experiment3/slot_test_v1

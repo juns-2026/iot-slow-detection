@@ -1,0 +1,11 @@
+start_utc,membership,bursts
+2022-11-03T20:50:00+00:00,candidate,25826
+2022-11-03T20:50:00+00:00,reviewed_connection_reverse_only,9724
+2022-11-03T20:50:00+00:00,touches_reviewed_sender,533
+2022-11-03T20:50:00+00:00,touches_reviewed_target,202
+2022-11-03T20:50:00+00:00,outside_reviewed_sender_and_target,16799
+2022-11-04T13:10:00+00:00,candidate,26037
+2022-11-04T13:10:00+00:00,reviewed_connection_reverse_only,19904
+2022-11-04T13:10:00+00:00,touches_reviewed_sender,298
+2022-11-04T13:10:00+00:00,touches_reviewed_target,664
+2022-11-04T13:10:00+00:00,outside_reviewed_sender_and_target,8793

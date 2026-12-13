@@ -1,0 +1,7 @@
+membership,bursts,alarmed,not_alarmed,alarm_rate
+candidate,51863,45432,6431,0.876000231378825
+reviewed_connection_reverse_only,29628,9720,19908,0.32806804374240583
+touches_reviewed_sender,831,304,527,0.3658243080625752
+touches_reviewed_target,866,417,449,0.4815242494226328
+outside_reviewed_sender_and_target,25592,5074,20518,0.198265082838387
+candidate_plus_reviewed_reverse,81491,55152,26339,0.6767863935894761

@@ -1,0 +1,56 @@
+===== 项目各目录占用 =====
+13G	.
+7.5G	./data
+5.1G	./results
+28M	./records
+1.1M	./.git
+600K	./scripts
+16K	./p4
+4.0K	./paper
+===== 实验结果目录占用 =====
+5.1G	results
+4.1G	results/scenario_flow_features_60s/all
+4.1G	results/scenario_flow_features_60s
+625M	results/scenario_flow_features/all
+625M	results/scenario_flow_features
+335M	results/experiment3
+58M	results/horuseye
+47M	results/horuseye/batch
+14M	results/experiment3/paired
+5.3M	results/horuseye/pilot
+3.2M	results/horuseye/slowloris_membership_audit
+3.2M	results/horuseye/slowloris_background_matched
+2.7M	results/bruteforce_test_audit
+2.5M	results/pilot_features
+1.1M	results/experiment3/slot_workload
+876K	results/experiment3/slot_test_v1
+448K	results/experiment3/ablation_v1
+308K	results/experiment3/test_capacity_v1
+176K	results/scenario_flow_features/pilot
+164K	results/experiment3/source_budget_v1
+144K	results/experiment3/slot_replay
+112K	results/experiment3/background_v1
+44K	results/experiment3/slot_pilot
+44K	results/baseline_a
+40K	results/baseline_a_60s_no_iat
+40K	results/baseline_a_60s
+4.0K	results/experiment3/tofino
+4.0K	results/experiment3/bmv2
+===== experiments目录占用 =====
+21G	/home/p4/experiments
+13G	/home/p4/experiments/iot_slow_detection
+7.0G	/home/p4/experiments/traffic
+1.1G	/home/p4/experiments/archive
+169M	/home/p4/experiments/tofino
+51M	/home/p4/experiments/records
+6.6M	/home/p4/experiments/HorusEye-v1.0.1
+===== 大于500MB的项目文件 =====
+2.8G ./results/scenario_flow_features_60s/all/reviewed_flows.sqlite
+2.0G ./data/cic_iot_2023/raw/pcap/BenignTraffic.pcap
+2.0G ./data/cic_iot_2023/raw/pcap/DDoS-SYN_Flood.pcap
+2.0G ./data/cic_iot_2023/raw/pcap/DDoS-UDP_Flood.pcap
+1.2G ./results/scenario_flow_features_60s/all/DDoS-SYN_Flood.sqlite
+645M ./data/cic_iot_2023/raw/pcap/DDoS-SlowLoris.pcap
+===== Docker容器状态 =====
+NAMES            STATUS
+p4studio-build   Exited (255) 4 days ago

@@ -1,0 +1,82 @@
+[fixed_steps] elapsed=0s limit=600s log_bytes=0
+    PID     ELAPSED %CPU   RSS COMMAND
+[fixed_steps] elapsed=20s limit=600s log_bytes=298
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       00:20 98.6 356388 p4c-barefoot
+        ^^^^^^^^^^^^
+[fixed_steps] elapsed=40s limit=600s log_bytes=298
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       00:40 99.6 369540 p4c-barefoot
+        ^^^^^^^^^^^^
+[fixed_steps] elapsed=60s limit=600s log_bytes=298
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       01:00 99.9 387308 p4c-barefoot
+        ^^^^^^^^^^^^
+[fixed_steps] elapsed=81s limit=600s log_bytes=298
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       01:20  100 400680 p4c-barefoot
+        ^^^^^^^^^^^^
+[fixed_steps] elapsed=101s limit=600s log_bytes=298
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       01:40  100 473820 p4c-barefoot
+        ^^^^^^^^^^^^
+[fixed_steps] elapsed=121s limit=600s log_bytes=298
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       02:00  100 480336 p4c-barefoot
+        ^^^^^^^^^^^^
+[fixed_steps] elapsed=141s limit=600s log_bytes=298
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       02:21 99.6 512980 p4c-barefoot
+        ^^^^^^^^^^^^
+[fixed_steps] elapsed=161s limit=600s log_bytes=590
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       02:41 99.7 517960 p4c-barefoot
+        ^^^^^^^^^^^^
+[fixed_steps] elapsed=181s limit=600s log_bytes=590
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       03:01 99.8 559352 p4c-barefoot
+        ^^^^^^^^^^^^
+[fixed_steps] elapsed=202s limit=600s log_bytes=590
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       03:21 99.9 550996 p4c-barefoot
+        ^^^^^^^^^^^^
+[fixed_steps] elapsed=222s limit=600s log_bytes=590
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       03:41  100 641084 p4c-barefoot
+        ^^^^^^^^^^^^
+[fixed_steps] elapsed=242s limit=600s log_bytes=590
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       04:01  100 500616 p4c-barefoot
+        ^^^^^^^^^^^^
+[fixed_steps] elapsed=262s limit=600s log_bytes=879
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       04:22 99.6 595576 p4c-barefoot
+          ^^^^^^^^^
+[fixed_steps] elapsed=282s limit=600s log_bytes=879
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       04:42 99.7 755080 p4c-barefoot
+          ^^^^^^^^^
+[fixed_steps] elapsed=302s limit=600s log_bytes=879
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       05:02 99.8 675592 p4c-barefoot
+          ^^^^^^^^^
+[fixed_steps] elapsed=323s limit=600s log_bytes=879
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       05:22 99.8 901476 p4c-barefoot
+          ^^^^^^^^^
+[fixed_steps] elapsed=343s limit=600s log_bytes=879
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       05:42 99.9 920180 p4c-barefoot
+          ^^^^^^^^^
+[fixed_steps] elapsed=363s limit=600s log_bytes=879
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       06:02 99.9 984128 p4c-barefoot
+          ^^^^^^^^^
+[fixed_steps] elapsed=383s limit=600s log_bytes=1449
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       06:22 99.9 1034344 p4c-barefoot
+[--Wwarn=substitution] warning: Classify.iat_code: Table key name not supported. Replacing "d4[31:31]" with "d4".
+[fixed_steps] elapsed=403s limit=600s log_bytes=1449
+    PID     ELAPSED %CPU   RSS COMMAND
+   1002       06:43 99.7 953800 p4c-barefoot
+[--Wwarn=substitution] warning: Classify.iat_code: Table key name not supported. Replacing "d4[31:31]" with "d4".

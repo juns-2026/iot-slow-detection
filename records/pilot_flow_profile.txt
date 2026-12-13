@@ -1,0 +1,10 @@
+results/pilot_features/benign_flows.csv
+  单向流 2954 条，合计 27575 帧
+  TCP 1080 条，UDP 1874 条
+  TCP 中单包流 6 条，有 IAT 的流 1074 条
+  各 TCP 流平均 IAT 的中位数：68.515 ms
+results/pilot_features/slowloris_scenario_flows.csv
+  单向流 14943 条，合计 82625 帧
+  TCP 13950 条，UDP 993 条
+  TCP 中单包流 16 条，有 IAT 的流 13934 条
+  各 TCP 流平均 IAT 的中位数：2.422 ms

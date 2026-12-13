@@ -1,0 +1,6 @@
+runtime_steps context OK 23 s
+fixed_steps context OK 418 s
+('BenignTraffic.pcap', 1) 4887 gate hits 2879
+('DDoS-SlowLoris.pcap', 1) 24071 gate hits 23727
+('DDoS-SlowLoris.pcap', 2) 1648 gate hits 1458
+Python gate edge checks OK

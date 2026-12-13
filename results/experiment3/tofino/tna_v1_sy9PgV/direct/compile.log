@@ -1,0 +1,49 @@
+util.p4(45): [--Wwarn=unused] warning: parser 'TofinoEgressParser' is unused
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Wwarn=unused] warning: control 'BypassEgress' is unused
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+util.p4(45): [--Winfo=removed] info: removing parser 'TofinoEgressParser'
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Winfo=removed] info: removing control 'BypassEgress'
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+direct.p4(26): [--Wwarn=uninitialized-out-param] warning: out parameter 'm' may be uninitialized when 'Parse' terminates
+parser Parse(packet_in pkt, out headers_t h, out meta_t m, out ingress_intrinsic_metadata_t ig) {
+                                                        ^
+direct.p4(26)
+parser Parse(packet_in pkt, out headers_t h, out meta_t m, out ingress_intrinsic_metadata_t ig) {
+       ^^^^^
+direct.p4(56): [--Wwarn=uninitialized-use] warning: next_sources may be uninitialized
+        void apply(inout bit<96> v, out bit<1> done) { v=next_sources; done=1; }
+                                                         ^^^^^^^^^^^^
+direct.p4(64): [--Wwarn=uninitialized-use] warning: next_directory may be uninitialized
+        void apply(inout bit<48> v, out bit<1> done) { v=next_directory; done=1; }
+                                                         ^^^^^^^^^^^^^^
+direct.p4(72): [--Wwarn=uninitialized-use] warning: next_deadlines may be uninitialized
+        void apply(inout bit<32> v, out bit<1> done) { v=next_deadlines; done=1; }
+                                                         ^^^^^^^^^^^^^^
+direct.p4(80): [--Wwarn=uninitialized-use] warning: next_cursor may be uninitialized
+        void apply(inout bit<32> v, out bit<1> done) { v=next_cursor; done=1; }
+                                                         ^^^^^^^^^^^
+direct.p4(88): [--Wwarn=uninitialized-use] warning: next_owners may be uninitialized
+        void apply(inout bit<32> v, out bit<1> done) { v=next_owners; done=1; }
+                                                         ^^^^^^^^^^^
+direct.p4(96): [--Wwarn=uninitialized-use] warning: next_tags may be uninitialized
+        void apply(inout bit<96> v, out bit<1> done) { v=next_tags; done=1; }
+                                                         ^^^^^^^^^
+direct.p4(104): [--Wwarn=uninitialized-use] warning: next_stats may be uninitialized
+        void apply(inout bit<208> v, out bit<1> done) { v=next_stats; done=1; }
+                                                          ^^^^^^^^^^
+direct.p4(60): [--Werror=target-error] error: Wide operations not supported in Stateful ALU, will only operate on bottom 32 bits
+        void apply(inout bit<48> v, out bit<48> old) { old=v; }
+                                                          ^
+
+2 errors, 10 warnings generated.
+
+In file: /open-p4studio/pkgsrc/p4-compilers/p4c/backends/tofino/bf-p4c/mau/stateful_alu.cpp:1823
+Compiler Bug: TBD
+
+Internal compiler error. Please submit a bug report with your code.

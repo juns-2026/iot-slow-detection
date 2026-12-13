@@ -1,0 +1,5 @@
+group,unit,n,single,extended,removed,added
+normal,flow,6440,36,32,4,0
+normal,source_tick,2308,36,32,4,0
+candidate,flow,9916,9885,9908,6,29
+candidate,source_tick,746,738,743,2,7

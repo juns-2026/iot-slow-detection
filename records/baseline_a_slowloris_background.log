@@ -1,0 +1,7 @@
+train：六类计数逐项通过，共 1,582,176 条
+test：六类计数逐项通过，共 477,927 条
+开始训练深度上限为 5 的决策树
+A 线原混淆矩阵逐格复现通过
+outside_reviewed_endpoints | 709/7,602 | 9.33%
+also_seen_in_normal_train | 6/172 | 3.49%
+已保存 results/baseline_a/slowloris_background_scores.csv

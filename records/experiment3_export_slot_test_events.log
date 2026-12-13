@@ -1,0 +1,24 @@
+
+开始读取 BenignTraffic.pcap 第1段
+已处理 100,000 个TCP包
+已处理 200,000 个TCP包
+已处理 300,000 个TCP包
+已处理 400,000 个TCP包
+已处理 500,000 个TCP包
+已处理 600,000 个TCP包
+已处理 700,000 个TCP包
+第1段申请事件 4,887 条，核对通过
+
+开始读取 DDoS-SlowLoris.pcap 第1段
+已处理 100,000 个TCP包
+已处理 200,000 个TCP包
+已处理 300,000 个TCP包
+已处理 400,000 个TCP包
+第1段申请事件 24,071 条，核对通过
+
+开始读取 DDoS-SlowLoris.pcap 第2段
+已处理 100,000 个TCP包
+第2段申请事件 1,648 条，核对通过
+
+总申请事件：30,606
+已保存：results/experiment3/slot_test_v1/slot_test_events.csv.gz

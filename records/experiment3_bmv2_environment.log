@@ -1,0 +1,42 @@
+===== 1. 系统与Python环境 =====
+Linux p4dev 7.0.0-43-generic #43~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+Python 3.12.3
+/home/p4/src/p4dev-python-venv/bin/python
+===== 2. P4编译器 =====
+/usr/local/bin/p4c
+/usr/local/bin/p4c-bm2-ss
+p4c 1.2.5.16 (SHA: 55fe8f2775 BUILD: Release)
+===== 3. BMv2交换机 =====
+/usr/local/bin/simple_switch
+/usr/local/bin/simple_switch_CLI
+/usr/local/bin/simple_switch_grpc
+1.15.5-8be95de0
+===== 4. Mininet =====
+/home/p4/src/p4dev-python-venv/bin/mn
+2.3.1b4
+===== 5. Python依赖 =====
+scapy           已安装
+dpkt            已安装
+pandas          已安装
+numpy           已安装
+sklearn         已安装
+mininet         已安装
+thrift          已安装
+===== 6. 已有Planter目录 =====
+===== 7. 已有P4开发目录 =====
+total 28K
+drwxr-xr-x 5 p4 p4 4.0K Nov 27 03:09 archive
+drwxrwxr-x 8 p4 p4 4.0K Dec 10 01:50 HorusEye-v1.0.1
+drwxrwxr-x 9 p4 p4 4.0K Dec 12 06:23 iot_slow_detection
+drwxr-xr-x 9 p4 p4 4.0K Dec  6 05:51 records
+drwxr-xr-x 4 p4 p4 4.0K Nov 27 03:09 tofino
+drwxrwxr-x 5 p4 p4 4.0K Dec  7 09:35 traffic
+-rw-r--r-- 1 p4 p4 1.4K Nov 27 03:23 WORKSPACE.md
+total 8.0K
+drwxrwxr-x 4 p4 p4 4.0K Nov 22 03:17 cms_tna
+drwxrwxr-x 4 p4 p4 4.0K Nov 15 11:47 results
+===== 8. Docker容器 =====
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
+===== 9. 磁盘剩余空间 =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        59G   53G  3.7G  94% /

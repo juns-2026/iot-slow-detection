@@ -1,0 +1,5 @@
+group,unit,n,single,extended,removed,added,original,tcp,missing_start,near_end
+outside,flow,779,19,18,1,0,7602,1775,996,0
+outside,source_tick,554,14,13,1,0,7602,1775,996,0
+matched,flow,3,0,0,0,0,172,6,3,0
+matched,source_tick,3,0,0,0,0,172,6,3,0

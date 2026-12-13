@@ -1,0 +1,17 @@
+开始拟合 original_features
+original_features | 阈值 0.774959 | 校准误报 6/31,665 = 0.02%
+  BENIGN | 4/32,565 = 0.01%
+  DDOS-SYN_FLOOD | 65,551/393,518 = 16.66%
+  DDOS-UDP_FLOOD | 9,133/9,138 = 99.95%
+  DDOS-SLOWLORIS | 0/24,015 = 0.00%
+  DICTIONARYBRUTEFORCE | 0/567 = 0.00%
+  RECON-PORTSCAN | 18,101/18,124 = 99.87%
+开始拟合 plus_source_history
+plus_source_history | 阈值 0.858708 | 校准误报 6/31,665 = 0.02%
+  BENIGN | 4/32,565 = 0.01%
+  DDOS-SYN_FLOOD | 65,551/393,518 = 16.66%
+  DDOS-UDP_FLOOD | 9,133/9,138 = 99.95%
+  DDOS-SLOWLORIS | 0/24,015 = 0.00%
+  DICTIONARYBRUTEFORCE | 0/567 = 0.00%
+  RECON-PORTSCAN | 18,101/18,124 = 99.87%
+已保存 /home/p4/experiments/iot_slow_detection/results/experiment3/source_comparison_calibrated.csv

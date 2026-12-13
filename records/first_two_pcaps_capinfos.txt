@@ -1,0 +1,15 @@
+File name:           /home/p4/experiments/iot_slow_detection/data/cic_iot_2023/raw/pcap/BenignTraffic.pcap
+File type:           Wireshark/tcpdump/... - pcap
+Number of packets:   3,664 k
+File size:           2,048 MB
+Capture duration:    33327.968613 seconds
+First packet time:   2022-10-07 17:15:00.350417
+Last packet time:    2022-10-08 02:30:28.319030
+
+File name:           /home/p4/experiments/iot_slow_detection/data/cic_iot_2023/raw/pcap/DDoS-SlowLoris.pcap
+File type:           Wireshark/tcpdump/... - pcap
+Number of packets:   2,351 k
+File size:           675 MB
+Capture duration:    68759.594804 seconds
+First packet time:   2022-11-03 18:18:00.843086
+Last packet time:    2022-11-04 13:24:00.437890

@@ -1,0 +1,25 @@
+Cloning into 'Planter'...
+===== Planter版本 =====
+71acff576584502c45520eee3cb394f2f37e4171
+===== 项目结构 =====
+total 100K
+drwxrwxr-x  9 p4 p4 4.0K Dec 12 06:28 .
+drwxrwxr-x  9 p4 p4 4.0K Dec 12 06:28 ..
+drwxrwxr-x  3 p4 p4 4.0K Dec 12 06:28 Data
+drwxrwxr-x  2 p4 p4 4.0K Dec 12 06:28 Docs
+-rw-rw-r--  1 p4 p4 7.8K Dec 12 06:28 DPDK_TARGET.md
+drwxrwxr-x  4 p4 p4 4.0K Dec 12 06:28 examples
+drwxrwxr-x  8 p4 p4 4.0K Dec 12 06:28 .git
+-rwxrwxr-x  1 p4 p4 2.1K Dec 12 06:28 .gitignore
+-rwxrwxr-x  1 p4 p4  12K Dec 12 06:28 LICENSE
+drwxrwxr-x  2 p4 p4 4.0K Dec 12 06:28 P4
+-rwxrwxr-x  1 p4 p4  20K Dec 12 06:28 Planter.py
+-rw-rw-r--  1 p4 p4 8.3K Dec 12 06:28 README.md
+-rwxrwxr-x  1 p4 p4  214 Dec 12 06:28 RELEASE_NOTES.txt
+-rw-rw-r--  1 p4 p4 3.3K Dec 12 06:28 setup.sh
+drwxrwxr-x 17 p4 p4 4.0K Dec 12 06:28 src
+drwxrwxr-x  2 p4 p4 4.0K Dec 12 06:28 Tables
+===== 决策树相关目录 =====
+./src/models/DT
+===== 项目占用 =====
+101M	.

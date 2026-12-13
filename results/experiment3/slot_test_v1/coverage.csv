@@ -1,0 +1,6 @@
+group,segment,tcp,observed,no_syn,near_end
+normal,1,6456,3438,3018,0
+background,1,1050,471,579,0
+candidate,1,22965,22466,499,0
+background,2,725,308,417,0
+candidate,2,1050,1050,0,0

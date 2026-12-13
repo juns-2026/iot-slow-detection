@@ -1,0 +1,31 @@
+File name:           data/cic_iot_2023/raw/pcap/DictionaryBruteForce.pcap
+File type:           Wireshark/tcpdump/... - pcap
+Number of packets:   133 k
+File size:           39 MB
+Capture duration:    254640.021240 seconds
+First packet time:   2022-10-14 16:18:00.400262
+Last packet time:    2022-10-17 15:02:00.421502
+
+File name:           data/cic_iot_2023/raw/pcap/Recon-PortScan.pcap
+File type:           Wireshark/tcpdump/... - pcap
+Number of packets:   831 k
+File size:           200 MB
+Capture duration:    89100.576211 seconds
+First packet time:   2022-09-26 16:31:00.218342
+Last packet time:    2022-09-27 17:16:00.794553
+
+File name:           data/cic_iot_2023/raw/pcap/DDoS-SYN_Flood.pcap
+File type:           Wireshark/tcpdump/... - pcap
+Number of packets:   26 M
+File size:           2,048 MB
+Capture duration:    238423.758724 seconds
+First packet time:   2022-08-26 18:18:00.516492
+Last packet time:    2022-08-29 12:31:44.275216
+
+File name:           data/cic_iot_2023/raw/pcap/DDoS-UDP_Flood.pcap
+File type:           Wireshark/tcpdump/... - pcap
+Number of packets:   26 M
+File size:           2,048 MB
+Capture duration:    4334.861526 seconds
+First packet time:   2022-08-31 13:19:00.248414
+Last packet time:    2022-08-31 14:31:15.109940

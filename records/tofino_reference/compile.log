@@ -1,0 +1,29 @@
+/open-p4studio/cms_tna/common/headers.p4(30): [--Wwarn=unused] warning: 'ETHERTYPE_ARP' is unused
+const ether_type_t ETHERTYPE_ARP = 16w0x0806;
+                   ^^^^^^^^^^^^^
+/open-p4studio/cms_tna/common/headers.p4(31): [--Wwarn=unused] warning: 'ETHERTYPE_IPV6' is unused
+const ether_type_t ETHERTYPE_IPV6 = 16w0x86dd;
+                   ^^^^^^^^^^^^^^
+/open-p4studio/cms_tna/common/headers.p4(32): [--Wwarn=unused] warning: 'ETHERTYPE_VLAN' is unused
+const ether_type_t ETHERTYPE_VLAN = 16w0x8100;
+                   ^^^^^^^^^^^^^^
+/open-p4studio/cms_tna/common/headers.p4(35): [--Wwarn=unused] warning: 'IP_PROTOCOLS_ICMP' is unused
+const ip_protocol_t IP_PROTOCOLS_ICMP = 1;
+                    ^^^^^^^^^^^^^^^^^
+/open-p4studio/cms_tna/common/util.p4(45): [--Wwarn=unused] warning: parser 'TofinoEgressParser' is unused
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+/open-p4studio/cms_tna/common/util.p4(55): [--Wwarn=unused] warning: control 'BypassEgress' is unused
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+/open-p4studio/cms_tna/common/util.p4(45): [--Winfo=removed] info: removing parser 'TofinoEgressParser'
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+/open-p4studio/cms_tna/common/util.p4(55): [--Winfo=removed] info: removing control 'BypassEgress'
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+
+0 errors, 6 warnings generated.
+
+/open-p4studio/build/pkgsrc/p4-examples/cms_tna/d2_w1024/tofino/pipe/cms_tna.bfa:288: warning: duplicate hash group 0, will merge with
+/open-p4studio/build/pkgsrc/p4-examples/cms_tna/d2_w1024/tofino/pipe/cms_tna.bfa:280: warning: previous definition here

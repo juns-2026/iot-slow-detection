@@ -1,0 +1,5 @@
+fit 88666 叶节点和预测逐条一致
+validation 16356 叶节点和预测逐条一致
+test 27733 叶节点和预测逐条一致
+nodes 41 leaves 21
+bins {'packet_count': 2, 'max_frame_bytes': 3, 'duration_ns': 6, 'iat_mean_us': 7, 'syn_count': 2, 'ack_count': 4, 'fin_count': 3}

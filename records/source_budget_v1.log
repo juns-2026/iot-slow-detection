@@ -1,0 +1,47 @@
+BenignTraffic.pcap fit 0 OK
+BenignTraffic.pcap fit 16 OK
+BenignTraffic.pcap fit 32 OK
+BenignTraffic.pcap fit 64 OK
+BenignTraffic.pcap fit 128 OK
+BenignTraffic.pcap fit 256 OK
+BenignTraffic.pcap validation 0 OK
+BenignTraffic.pcap validation 16 OK
+BenignTraffic.pcap validation 32 OK
+BenignTraffic.pcap validation 64 OK
+BenignTraffic.pcap validation 128 OK
+BenignTraffic.pcap validation 256 OK
+DDoS-SlowLoris.pcap fit 0 OK
+DDoS-SlowLoris.pcap fit 16 OK
+DDoS-SlowLoris.pcap fit 32 OK
+DDoS-SlowLoris.pcap fit 64 OK
+DDoS-SlowLoris.pcap fit 128 OK
+DDoS-SlowLoris.pcap fit 256 OK
+DDoS-SlowLoris.pcap validation 0 OK
+DDoS-SlowLoris.pcap validation 16 OK
+DDoS-SlowLoris.pcap validation 32 OK
+DDoS-SlowLoris.pcap validation 64 OK
+DDoS-SlowLoris.pcap validation 128 OK
+DDoS-SlowLoris.pcap validation 256 OK
+ size  gate  fit_peak  fit_bytes  min_bytes  max_bytes  fit_alarm_pct  val_repl  val_alerts  val_min  val_max  benign  benign_min  benign_max  same_budget_min  same_budget_max
+    0     1      2250     108000     108000     108000         99.813         0        9885     9885     9885      36          36          36           9885.0           9885.0
+   16     2      2199     105744      99552     107424         84.945      2075        8453     8323     9797       3           3           6           8323.0           9797.0
+   16     4      2154     103584      94800     106848         78.452      2075        7598     7568     9585       0           0           1              NaN              NaN
+   16     8      2077      99888      93216     105984         71.451      2075        6440     6440     8910       0           0           0              NaN              NaN
+   16    16      1930      92832      89280     104448         61.830      2075        4588     4588     6971       0           0           0              NaN              NaN
+   32     2      2231     107472      99744     107760         91.527      1140        9075     9075     9827       3           3           6           9075.0           9827.0
+   32     4      2213     106608      94992     107472         87.733      1140        8565     8565     9656       0           0           1              NaN              NaN
+   32     8      2184     105216      93408     107280         83.214      1140        7677     7677     9048       0           0           0              NaN              NaN
+   32    16      2117     102000      91488     106896         76.286      1140        5756     5756     7159       0           0           0              NaN              NaN
+   64     2      2237     108144     100128     108192         99.540       107        9851     9103     9870       6           4           6           9103.0           9870.0
+   64     4      2231     107856      95376     108000         98.439       107        9710     8612     9765       1           1           1              NaN              NaN
+   64     8      2226     107616      93792     108000         96.541       107        9169     7766     9263       0           0           0              NaN              NaN
+   64    16      2212     106944      91872     108000         92.385       107        7301     5890     7393       0           0           0              NaN              NaN
+  128     2      2238     108960     108672     108960         99.633        54        9864     9169     9870       6           4           6           9169.0           9870.0
+  128     4      2234     108768     107904     108768         98.581        54        9747     8758     9765       1           1           1              NaN              NaN
+  128     8      2234     108768     106704     108768         96.838        54        9234     7968     9263       0           0           0              NaN              NaN
+  128    16      2234     108768     103872     108768         93.005        54        7378     6151     7393       0           0           0              NaN              NaN
+  256     2      2238     110496     110400     110496         99.665         0        9870     9840     9870       6           4           6           9840.0           9870.0
+  256     4      2234     110304     110016     110304         98.662         0        9765     9681     9765       1           1           1              NaN              NaN
+  256     8      2234     110304     109632     110304         96.971         0        9263     9090     9263       0           0           0              NaN              NaN
+  256    16      2234     110304     108864     110304         93.238         0        7393     7217     7393       0           0           0              NaN              NaN
+808 rows checked, 28 reference rows matched

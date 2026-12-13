@@ -1,0 +1,3 @@
+module,status,rc,SRAM_units,TCAM_units,MapRAM_units,memory_stage_indices
+admit,FAIL,2,NA,NA,NA,NA
+admit_stats,FAIL,2,NA,NA,NA,NA

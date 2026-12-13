@@ -1,0 +1,82 @@
+util.p4(45): [--Wwarn=unused] warning: parser 'TofinoEgressParser' is unused
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Wwarn=unused] warning: control 'BypassEgress' is unused
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+util.p4(45): [--Winfo=removed] info: removing parser 'TofinoEgressParser'
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Winfo=removed] info: removing control 'BypassEgress'
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+encoded.p4(26): [--Wwarn=uninitialized-out-param] warning: out parameter 'm' may be uninitialized when 'Parse' terminates
+parser Parse(packet_in pkt, out headers_t h, out meta_t m, out ingress_intrinsic_metadata_t ig) {
+                                                        ^
+encoded.p4(26)
+parser Parse(packet_in pkt, out headers_t h, out meta_t m, out ingress_intrinsic_metadata_t ig) {
+       ^^^^^
+encoded.p4(72): error: : condition too complex, limit of 4 bytes + 12 bits of PHV input exceeded
+                    if (h.ev.pk <= 18) { h.ev.packets = 0; }
+                        ^^^^^^^^^^^^^
+encoded.p4(74): error: : condition too complex, limit of 4 bytes + 12 bits of PHV input exceeded
+                    if (h.ev.mx <= 245) { h.ev.maximum = 0; }
+                        ^^^^^^^^^^^^^^
+encoded.p4(77): error: : condition too complex, limit of 4 bytes + 12 bits of PHV input exceeded
+                    if (h.ev.ns <= 64w17545001) { h.ev.duration = 0; }
+                        ^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(78): error: : condition too complex, limit of 4 bytes + 12 bits of PHV input exceeded
+                    else if (h.ev.ns <= 64w56117501) { h.ev.duration = 1; }
+                             ^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(79): error: : condition too complex, limit of 4 bytes + 12 bits of PHV input exceeded
+                    else if (h.ev.ns <= 64w2937711232) { h.ev.duration = 2; }
+                             ^^^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(80): error: : condition too complex, limit of 4 bytes + 12 bits of PHV input exceeded
+                    else if (h.ev.ns <= 64w3020577663) { h.ev.duration = 3; }
+                             ^^^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(81): error: : condition too complex, limit of 4 bytes + 12 bits of PHV input exceeded
+                    else if (h.ev.ns <= 64w3030318720) { h.ev.duration = 4; }
+                             ^^^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(83): error: : condition too complex, limit of 4 bytes + 12 bits of PHV input exceeded
+                    if (h.ev.pk == 1 || h.ev.ns == 0) { h.ev.iat = 0; }
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(84): error: : condition too complex, limit of 4 bytes + 12 bits of PHV input exceeded
+                    else if ((h.ev.ns << 16) <= (m.gaps * 64w663887904000)) { h.ev.iat = 1; }
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(84): [--Werror=legacy] error: condition too complex, one operand of ingress::h.ev.ns << 16 <= (0 ++ ingress::h.ev.pk + 18446744073709551615) * 663887904000 must be constant
+                    else if ((h.ev.ns << 16) <= (m.gaps * 64w663887904000)) { h.ev.iat = 1; }
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(85): error: : condition too complex, limit of 4 bytes + 12 bits of PHV input exceeded
+                    else if ((h.ev.ns << 16) <= (m.gaps * 64w808099872000)) { h.ev.iat = 2; }
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(85): [--Werror=legacy] error: condition too complex, one operand of ingress::h.ev.ns << 16 <= (0 ++ ingress::h.ev.pk + 18446744073709551615) * 808099872000 must be constant
+                    else if ((h.ev.ns << 16) <= (m.gaps * 64w808099872000)) { h.ev.iat = 2; }
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(86): error: : condition too complex, limit of 4 bytes + 12 bits of PHV input exceeded
+                    else if ((h.ev.ns << 16) <= (m.gaps * 64w3475516032000)) { h.ev.iat = 3; }
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(86): [--Werror=legacy] error: condition too complex, one operand of ingress::h.ev.ns << 16 <= (0 ++ ingress::h.ev.pk + 18446744073709551615) * 3475516032000 must be constant
+                    else if ((h.ev.ns << 16) <= (m.gaps * 64w3475516032000)) { h.ev.iat = 3; }
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(87): error: : condition too complex, limit of 4 bytes + 12 bits of PHV input exceeded
+                    else if ((h.ev.ns << 16) < (m.gaps * 64w97190424576000)) { h.ev.iat = 4; }
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(87): [--Werror=legacy] error: condition too complex, one operand of ingress::h.ev.ns << 16 < (0 ++ ingress::h.ev.pk + 18446744073709551615) * 97190424576000 must be constant
+                    else if ((h.ev.ns << 16) < (m.gaps * 64w97190424576000)) { h.ev.iat = 4; }
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(88): error: : condition too complex, limit of 4 bytes + 12 bits of PHV input exceeded
+                    else if ((h.ev.ns << 16) < (m.gaps * 64w232988336128000)) { h.ev.iat = 5; }
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(88): [--Werror=legacy] error: condition too complex, one operand of ingress::h.ev.ns << 16 < (0 ++ ingress::h.ev.pk + 18446744073709551615) * 232988336128000 must be constant
+                    else if ((h.ev.ns << 16) < (m.gaps * 64w232988336128000)) { h.ev.iat = 5; }
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+encoded.p4(93): error: : condition too complex, limit of 4 bytes + 12 bits of PHV input exceeded
+                    else if (h.ev.ak <= 2) { h.ev.ack = 1; }
+                             ^^^^^^^^^^^^
+encoded.p4(94): error: : condition too complex, limit of 4 bytes + 12 bits of PHV input exceeded
+                    else if (h.ev.ak <= 8) { h.ev.ack = 2; }
+                             ^^^^^^^^^^^^
+
+20 errors, 3 warnings generated.
+
+Skipping assembler, assembly file is empty

@@ -1,0 +1,6 @@
+[admit_stats] elapsed=0s limit=240s log_bytes=0
+    PID     ELAPSED %CPU   RSS COMMAND
+[admit_stats] elapsed=20s limit=240s log_bytes=877
+    PID     ELAPSED %CPU   RSS COMMAND
+   2014       00:20 99.0 343800 p4c-barefoot
+          ^^^^^^^^^

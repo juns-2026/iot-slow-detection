@@ -1,0 +1,7 @@
+module,status,rc,SRAM_units,TCAM_units,memory_stages,last_memory_stage_index
+shell,PASS,0,NA,0,NA,NA
+planter,PASS,0,NA,0,NA,NA
+fixed,PASS,0,NA,0,NA,NA
+counter,PASS,0,NA,0,NA,NA
+encoded,FAIL,2,NA,NA,NA,NA
+direct,FAIL,4,NA,NA,NA,NA

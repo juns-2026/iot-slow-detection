@@ -1,0 +1,19 @@
+正在计算 BenignTraffic.pcap
+BenignTraffic.pcap | train | 188,758 条核对通过
+BenignTraffic.pcap | test | 32,565 条核对通过
+正在计算 DDoS-SYN_Flood.pcap
+DDoS-SYN_Flood.pcap | train | 1,506,134 条核对通过
+DDoS-SYN_Flood.pcap | test | 400,424 条核对通过
+正在计算 DDoS-SlowLoris.pcap
+DDoS-SlowLoris.pcap | train | 161,557 条核对通过
+DDoS-SlowLoris.pcap | test | 56,188 条核对通过
+正在计算 DDoS-UDP_Flood.pcap
+DDoS-UDP_Flood.pcap | train | 33,395 条核对通过
+DDoS-UDP_Flood.pcap | test | 15,712 条核对通过
+正在计算 DictionaryBruteForce.pcap
+DictionaryBruteForce.pcap | train | 9,206 条核对通过
+DictionaryBruteForce.pcap | test | 1,703 条核对通过
+正在计算 Recon-PortScan.pcap
+Recon-PortScan.pcap | train | 293,643 条核对通过
+Recon-PortScan.pcap | test | 46,306 条核对通过
+已保存 results/experiment3/source_history.sqlite

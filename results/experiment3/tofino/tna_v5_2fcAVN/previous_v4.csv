@@ -1,0 +1,4 @@
+module,status,rc,SRAM_units,TCAM_units,MapRAM_units,memory_stage_indices
+stats_guard,PASS,0,14,0,14,0|1|2
+joint_steps,TIMEOUT,124,NA,NA,NA,NA
+joint_lookup,TIMEOUT,124,NA,NA,NA,NA

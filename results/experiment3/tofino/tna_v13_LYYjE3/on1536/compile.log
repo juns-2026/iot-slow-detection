@@ -1,0 +1,28 @@
+util.p4(45): [--Wwarn=unused] warning: parser 'TofinoEgressParser' is unused
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Wwarn=unused] warning: control 'BypassEgress' is unused
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+util.p4(45): [--Winfo=removed] info: removing parser 'TofinoEgressParser'
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Winfo=removed] info: removing control 'BypassEgress'
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+on1536.p4(478): warning: No size defined for table 'step_elapsed', setting default size to 512
+    table step_elapsed {
+          ^^^^^^^^^^^^
+on1536.p4(490): warning: No size defined for table 'step_diff', setting default size to 512
+    table step_diff {
+          ^^^^^^^^^
+[--Wwarn=substitution] warning: Classify.iat_code: Table key name not supported. Replacing "d0[31:31]" with "d0".
+[--Wwarn=substitution] warning: Classify.iat_code: Table key name not supported. Replacing "d1[31:31]" with "d1".
+[--Wwarn=substitution] warning: Classify.iat_code: Table key name not supported. Replacing "d2[31:31]" with "d2".
+[--Wwarn=substitution] warning: Classify.iat_code: Table key name not supported. Replacing "d3[31:31]" with "d3".
+[--Wwarn=substitution] warning: Classify.iat_code: Table key name not supported. Replacing "d4[31:31]" with "d4".
+[--Wwarn=substitution] warning: Classify.choose_slot: Table key name not supported. Replacing "dir_diff[31:31]" with "dir_diff".
+[--Wwarn=substitution] warning: Classify.choose_slot: Table key name not supported. Replacing "slot_diff[31:31]" with "slot_diff".
+
+0 errors, 11 warnings generated.
+

@@ -1,0 +1,27 @@
+util.p4(45): [--Wwarn=unused] warning: parser 'TofinoEgressParser' is unused
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Wwarn=unused] warning: control 'BypassEgress' is unused
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+util.p4(45): [--Winfo=removed] info: removing parser 'TofinoEgressParser'
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Winfo=removed] info: removing control 'BypassEgress'
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+joint_steps.p4(3756): [--Wwarn=uninitialized-use] warning: d0 may be uninitialized
+            d0[31:31]: ternary;
+            ^^
+joint_steps.p4(3757): [--Wwarn=uninitialized-use] warning: d1 may be uninitialized
+            d1[31:31]: ternary;
+            ^^
+joint_steps.p4(3758): [--Wwarn=uninitialized-use] warning: d2 may be uninitialized
+            d2[31:31]: ternary;
+            ^^
+joint_steps.p4(3759): [--Wwarn=uninitialized-use] warning: d3 may be uninitialized
+            d3[31:31]: ternary;
+            ^^
+joint_steps.p4(3760): [--Wwarn=uninitialized-use] warning: d4 may be uninitialized
+            d4[31:31]: ternary;
+            ^^

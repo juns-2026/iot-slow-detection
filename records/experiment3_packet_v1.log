@@ -1,0 +1,112 @@
+编译通过
+*** Error setting resource limits. Mininet's performance may be affected.
+Mininet links ready
+BenignTraffic.pcap 250000
+BenignTraffic.pcap 500000
+BenignTraffic.pcap 750000
+BenignTraffic.pcap 1000000
+BenignTraffic.pcap 1250000
+BenignTraffic.pcap 1500000
+BenignTraffic.pcap 1750000
+BenignTraffic.pcap 2000000
+BenignTraffic.pcap 2250000
+BenignTraffic.pcap 2500000
+BenignTraffic.pcap 2750000
+BenignTraffic.pcap 3000000
+BenignTraffic.pcap 3250000
+BenignTraffic.pcap 3500000
+case 0 frames 902086 TCP 730234 prefixes verified 1452
+DDoS-SlowLoris.pcap 250000
+DDoS-SlowLoris.pcap 500000
+DDoS-SlowLoris.pcap 750000
+DDoS-SlowLoris.pcap 1000000
+DDoS-SlowLoris.pcap 1250000
+DDoS-SlowLoris.pcap 1500000
+DDoS-SlowLoris.pcap 1750000
+DDoS-SlowLoris.pcap 2000000
+DDoS-SlowLoris.pcap 2250000
+case 1 frames 434760 TCP 407825 prefixes verified 15563
+case 2 frames 188355 TCP 176575 prefixes verified 913
+*** Error setting resource limits. Mininet's performance may be affected.
+Mininet links ready
+Loading 6048 Planter entries
+T-01	EXACT-03	EXACT-02
+action:              Classify.vote
+runtime data:        00
+Entry has been added with handle 6047
+RuntimeCmd: 6048
+RuntimeCmd: 
+
+case 0 25000 / 733672
+case 0 50000 / 733672
+case 0 75000 / 733672
+case 0 100000 / 733672
+case 0 125000 / 733672
+case 0 150000 / 733672
+case 0 175000 / 733672
+case 0 200000 / 733672
+case 0 225000 / 733672
+case 0 250000 / 733672
+case 0 275000 / 733672
+case 0 300000 / 733672
+case 0 325000 / 733672
+case 0 350000 / 733672
+case 0 375000 / 733672
+case 0 400000 / 733672
+case 0 425000 / 733672
+case 0 450000 / 733672
+case 0 475000 / 733672
+case 0 500000 / 733672
+case 0 525000 / 733672
+case 0 550000 / 733672
+case 0 575000 / 733672
+case 0 600000 / 733672
+case 0 625000 / 733672
+case 0 650000 / 733672
+case 0 675000 / 733672
+case 0 700000 / 733672
+case 0 725000 / 733672
+PASS case 0 733672 actual alarms 10
+Loading 6048 Planter entries
+T-01	EXACT-03	EXACT-02
+action:              Classify.vote
+runtime data:        00
+Entry has been added with handle 6047
+RuntimeCmd: 6048
+RuntimeCmd: 
+
+case 1 25000 / 430762
+case 1 50000 / 430762
+case 1 75000 / 430762
+case 1 100000 / 430762
+case 1 125000 / 430762
+case 1 150000 / 430762
+case 1 175000 / 430762
+case 1 200000 / 430762
+case 1 225000 / 430762
+case 1 250000 / 430762
+case 1 275000 / 430762
+case 1 300000 / 430762
+case 1 325000 / 430762
+case 1 350000 / 430762
+case 1 375000 / 430762
+case 1 400000 / 430762
+case 1 425000 / 430762
+PASS case 1 430762 actual alarms 15390
+Loading 6048 Planter entries
+T-01	EXACT-03	EXACT-02
+action:              Classify.vote
+runtime data:        00
+Entry has been added with handle 6047
+RuntimeCmd: 6048
+RuntimeCmd: 
+
+case 2 25000 / 177933
+case 2 50000 / 177933
+case 2 75000 / 177933
+case 2 100000 / 177933
+case 2 125000 / 177933
+case 2 150000 / 177933
+case 2 175000 / 177933
+PASS case 2 177933 actual alarms 769
+PASS TCP base-header replay + 27733 decisions

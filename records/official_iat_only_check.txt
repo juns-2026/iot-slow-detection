@@ -1,0 +1,5 @@
+IAT 有效值：3,579,609 个
+IAT 中位数=4.1158199e-05，均值=0.0023335544，最大值=3311.4058（保留官方数值口径）
+训练文件：Merged01.csv, Merged02.csv, Merged03.csv
+训练类别行数：{'BenignTraffic': 0, 'DDoS-SlowLoris': 0, 'DictionaryBruteForce': 0, 'Recon-PortScan': 0, 'DDoS-SYN_Flood': 0, 'DDoS-UDP_Flood': 0}
+训练集缺少类别：['BenignTraffic', 'DDoS-SlowLoris', 'DictionaryBruteForce', 'Recon-PortScan', 'DDoS-SYN_Flood', 'DDoS-UDP_Flood']

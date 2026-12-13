@@ -1,0 +1,7 @@
+reading from file data/cic_iot_2023/raw/pcap/DDoS-UDP_Flood.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+frame.time_epoch	eth.src	ip.src	ip.dst	ip.proto	frame.protocols
+1661955845.902427000	1c:12:b0:9b:0c:ec	192.168.137.99|192.168.137.224	192.168.137.224|192.168.137.99	1|17	eth:ethertype:ip:icmp:ip:udp:data
+1661955845.902427000	1c:12:b0:9b:0c:ec	192.168.137.99|192.168.137.224	192.168.137.224|192.168.137.99	1|17	eth:ethertype:ip:icmp:ip:udp:data
+1661955845.902633000	1c:12:b0:9b:0c:ec	192.168.137.99|192.168.137.224	192.168.137.224|192.168.137.99	1|17	eth:ethertype:ip:icmp:ip:udp:data
+1661955845.902633000	1c:12:b0:9b:0c:ec	192.168.137.99|192.168.137.224	192.168.137.224|192.168.137.99	1|17	eth:ethertype:ip:icmp:ip:udp:data
+1661955845.902765000	1c:12:b0:9b:0c:ec	192.168.137.99|192.168.137.224	192.168.137.224|192.168.137.99	1|17	eth:ethertype:ip:icmp:ip:udp:data

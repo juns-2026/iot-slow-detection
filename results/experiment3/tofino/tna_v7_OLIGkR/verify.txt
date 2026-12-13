@@ -1,0 +1,6 @@
+V6 gate register depths [256, 256, 256]
+V6 gate_stats register depths [256, 256, 256, 768, 768, 768, 768, 768, 768, 768]
+case 0 Python vs BMv2 vectors 774 [770, 1, 1, 2]
+case 1 Python vs BMv2 vectors 4887 [1904, 2008, 0, 975]
+case 2 Python vs BMv2 vectors 24071 [15628, 344, 7116, 983]
+case 3 Python vs BMv2 vectors 1648 [1041, 183, 276, 148]
