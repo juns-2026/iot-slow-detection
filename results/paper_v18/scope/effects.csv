@@ -1,0 +1,4 @@
+group,n,binary_fixed,binary_early,early_observed,n4_off,p4_on,delta,min_delta,max_delta,delta_pp
+background,779,19,19,475,19.0,12.0,-7.0,-7,-7,-0.8985879332477535
+candidate,23516,23493,23494,21272,23446.6,23414.8,-31.8,-33,-30,-0.13522707943527812
+normal,3438,36,36,2280,36.0,10.0,-26.0,-26,-26,-0.7562536358347877

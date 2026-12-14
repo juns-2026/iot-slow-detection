@@ -1,0 +1,43 @@
+group
+background     1.540436
+candidate     99.569655
+normal         0.290867
+dtype: float64
+train：六类计数逐项通过，共 1,582,176 条
+test：六类计数逐项通过，共 477,927 条
+开始训练深度上限为 5 的决策树
+原 A 线混淆矩阵逐格复现通过
+train：六类计数逐项通过，共 1,582,176 条
+test：六类计数逐项通过，共 477,927 条
+开始训练加入按源历史特征的决策树
+  model          truth      n  correct  other_SYN_or_scan  as_slowloris  as_normal  recall_pct
+      A DDOS-SYN_FLOOD 393518    65536                302        327680          0   16.653876
+      A RECON-PORTSCAN  18124    18101                  0            23          0   99.873096
+history DDOS-SYN_FLOOD 393518    65829                  9        327680          0   16.728333
+history RECON-PORTSCAN  18124    18101                  0             1         22   99.873096
+PASS A native counts
+训练通过 | 协议 6 | 正常突发 207,900
+训练通过 | 协议 17 | 正常突发 178,052
+BenignTraffic.pcap | 已扫描 1,000,000 帧
+BenignTraffic.pcap | 已扫描 2,000,000 帧
+BenignTraffic.pcap | 已扫描 3,000,000 帧
+第 2 段 | BenignTraffic.pcap | score | 原始 902,086 帧 | 突发 108,965 | 候选 0 | 未归属 0 | 边界跳过 92,156 包
+DDoS-SlowLoris.pcap | 已扫描 1,000,000 帧
+DDoS-SlowLoris.pcap | 已扫描 2,000,000 帧
+第 3 段 | DDoS-SlowLoris.pcap | score | 原始 434,760 帧 | 突发 53,084 | 候选 25,826 | 未归属 27,258 | 边界跳过 27,875 包
+第 4 段 | DDoS-SlowLoris.pcap | score | 原始 188,355 帧 | 突发 55,696 | 候选 26,037 | 未归属 29,659 | 边界跳过 52,930 包
+PASS B native counts
+     group  A_all   TCP  B_present_all_protocols  V18_present  common  common_pct
+background   7602  1775                     7602          779     779     10.2473
+ candidate  24015 24015                    24015        23516   23516     97.9221
+    normal  32565  6456                    32565         3438    3438     10.5573
+     group model     n  mean_alerts      pct  min_pct  max_pct
+background     A   779        599.0  76.8935  76.8935  76.8935
+background     B   779        577.0  74.0693  74.0693  74.0693
+background   V18   779         12.0   1.5404   1.5404   1.5404
+ candidate     A 23516      23516.0 100.0000 100.0000 100.0000
+ candidate     B 23516      22745.0  96.7214  96.7214  96.7214
+ candidate   V18 23516      23414.8  99.5697  99.5237  99.6258
+    normal     A  3438       2890.0  84.0605  84.0605  84.0605
+    normal     B  3438       1833.0  53.3159  53.3159  53.3159
+    normal   V18  3438         10.0   0.2909   0.2909   0.2909

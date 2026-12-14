@@ -1,0 +1,118 @@
+     group     n  binary_fixed  binary_early  early_observed  n4_off   p4_on  delta  min_delta  max_delta  delta_pp
+background   779            19            19             475    19.0    12.0   -7.0         -7         -7  -0.89859
+ candidate 23516         23493         23494           21272 23446.6 23414.8  -31.8        -33        -30  -0.13523
+    normal  3438            36            36            2280    36.0    10.0  -26.0        -26        -26  -0.75625
+scope
+     group        scope model  total  observed  alarms  observed_pct
+background          all     A   7602      7602   709.0        9.3265
+background          all     B   7602      7602  2956.0       38.8845
+background          all   V18   7602       779    12.0        1.5404
+background          tcp     A   1775      1775   709.0       39.9437
+background          tcp     B   1775      1775  1391.0       78.3662
+background          tcp   V18   1775       779    12.0        1.5404
+background       common     A    779       779   599.0       76.8935
+background       common     B    779       779   577.0       74.0693
+background       common   V18    779       779    12.0        1.5404
+background tcp_excluded     A    996       996   110.0       11.0442
+background tcp_excluded     B    996       996   814.0       81.7269
+background tcp_excluded   V18    996         0     NaN           NaN
+background          udp     A   5827      5827     0.0        0.0000
+background          udp     B   5827      5827  1565.0       26.8577
+background          udp   V18   5827         0     NaN           NaN
+ candidate          all     A  24015     24015 23516.0       97.9221
+ candidate          all     B  24015     24015 23243.0       96.7853
+ candidate          all   V18  24015     23516 23414.8       99.5697
+ candidate          tcp     A  24015     24015 23516.0       97.9221
+ candidate          tcp     B  24015     24015 23243.0       96.7853
+ candidate          tcp   V18  24015     23516 23414.8       99.5697
+ candidate       common     A  23516     23516 23516.0      100.0000
+ candidate       common     B  23516     23516 22745.0       96.7214
+ candidate       common   V18  23516     23516 23414.8       99.5697
+ candidate tcp_excluded     A    499       499     0.0        0.0000
+ candidate tcp_excluded     B    499       499   498.0       99.7996
+ candidate tcp_excluded   V18    499         0     NaN           NaN
+    normal          all     A  32565     32565  3629.0       11.1439
+    normal          all     B  32565     32565  9222.0       28.3187
+    normal          all   V18  32565      3438    10.0        0.2909
+    normal          tcp     A   6456      6456  3627.0       56.1803
+    normal          tcp     B   6456      6456  4004.0       62.0198
+    normal          tcp   V18   6456      3438    10.0        0.2909
+    normal       common     A   3438      3438  2890.0       84.0605
+    normal       common     B   3438      3438  1833.0       53.3159
+    normal       common   V18   3438      3438    10.0        0.2909
+    normal tcp_excluded     A   3018      3018   737.0       24.4201
+    normal tcp_excluded     B   3018      3018  2171.0       71.9351
+    normal tcp_excluded   V18   3018         0     NaN           NaN
+    normal          udp     A  26109     26109     2.0        0.0077
+    normal          udp     B  26109     26109  5218.0       19.9854
+    normal          udp   V18  26109         0     NaN           NaN
+B_bursts
+     group     scope burst_band     n  alarms  bursts  burst_alarms
+background       UDP          1  5065  1004.0    5065          1004
+background       UDP        2-3   585   465.0    1331           679
+background       UDP       4-10    71    65.0     459           171
+background       UDP        11+   106    31.0    6349          1083
+background    common          1   144    20.0     144            20
+background    common        2-3   462   390.0    1028           489
+background    common       4-10    97    95.0     640           236
+background    common        11+    76    72.0    5915           814
+background other_TCP          1   101    48.0     101            48
+background other_TCP        2-3   481   408.0    1069           515
+background other_TCP       4-10   130   122.0     816           298
+background other_TCP        11+   284   236.0   18594          3026
+ candidate    common          1 20174 19408.0   20174         19408
+ candidate    common        2-3  2174  2169.0    4532          4226
+ candidate    common       4-10   111   111.0     467           268
+ candidate    common        11+  1057  1057.0   26191         21032
+ candidate other_TCP          1   499   498.0     499           498
+    normal       UDP          1 24757  4236.0   24757          4236
+    normal       UDP        2-3  1144   817.0    2746          1193
+    normal       UDP       4-10   115   112.0     880           278
+    normal       UDP        11+    93    53.0   29693          7255
+    normal    common          1  1553   143.0    1553           143
+    normal    common        2-3  1469  1288.0    3267          1573
+    normal    common       4-10   242   228.0    1322           507
+    normal    common        11+   174   174.0   26502          4825
+    normal other_TCP          1   615   117.0     615           117
+    normal other_TCP        2-3  1687  1386.0    3692          1596
+    normal other_TCP       4-10   406   387.0    2667           923
+    normal other_TCP        11+   310   281.0   72782          9769
+train：六类计数逐项通过，共 1,582,176 条
+test：六类计数逐项通过，共 477,927 条
+开始训练深度上限为 5 的决策树
+A_paths
+     group     scope  leaf      predicted  small_syn     n
+background       UDP     4         BENIGN      False   511
+background       UDP     8         BENIGN      False  5294
+background       UDP    12         BENIGN      False     8
+background       UDP    18         BENIGN      False     2
+background       UDP    19         BENIGN      False    12
+background    common     9 DDOS-SLOWLORIS       True   599
+background    common    12         BENIGN      False   128
+background    common    19         BENIGN      False    52
+background other_TCP     4         BENIGN      False     4
+background other_TCP     8         BENIGN      False   290
+background other_TCP     9 DDOS-SLOWLORIS       True   110
+background other_TCP    12         BENIGN      False   519
+background other_TCP    19         BENIGN      False    73
+ candidate    common     9 DDOS-SLOWLORIS       True 23516
+ candidate other_TCP     8         BENIGN      False   499
+    normal       UDP     4         BENIGN      False  2307
+    normal       UDP     8         BENIGN      False 23759
+    normal       UDP    12         BENIGN      False     8
+    normal       UDP    17 DDOS-UDP_FLOOD      False     2
+    normal       UDP    18         BENIGN      False     2
+    normal       UDP    19         BENIGN      False    31
+    normal    common     9 DDOS-SLOWLORIS       True  2890
+    normal    common    12         BENIGN      False   411
+    normal    common    19         BENIGN      False   137
+    normal other_TCP     4         BENIGN      False     3
+    normal other_TCP     8         BENIGN      False    90
+    normal other_TCP     9 DDOS-SLOWLORIS       True   737
+    normal other_TCP    12         BENIGN      False  1967
+    normal other_TCP    19         BENIGN      False   221
+window
+     group     n     A  A_prefix  changed  binary_fixed  pre_syn  later  window_min  window_max
+background   779   599       600        1            19        0    129     30.0143     34.9957
+ candidate 23516 23516     23516        0         23493        0   1528     30.0000     34.9996
+    normal  3438  2890      2892        2            36        0    499     30.0030     34.9971

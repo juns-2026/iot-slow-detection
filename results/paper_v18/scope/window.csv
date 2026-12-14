@@ -1,0 +1,4 @@
+group,n,A,A_prefix,changed,binary_fixed,pre_syn,later,window_min,window_max
+background,779,599,600,1,19,0,129,30.014348,34.995727
+candidate,23516,23516,23516,0,23493,0,1528,30.000035,34.999626
+normal,3438,2890,2892,2,36,0,499,30.002991,34.997142
