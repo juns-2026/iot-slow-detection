@@ -1,0 +1,4 @@
+module,status,rc,SRAM_units,TCAM_units,MapRAM_units,memory_stage_indices
+nogate,PASS,0,46,8,22,0|1|2|3|4|5|6|7
+full,PASS,0,56,8,28,0|1|2|3|4|5|6|7
+packed,PASS,0,54,8,26,0|1|2|3|4|5|6|7

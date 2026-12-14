@@ -11,3 +11,10 @@
 # Python 缓存
 __pycache__/
 *.pyc
+
+# 复现时生成的逐流明细、临时向量和回传包
+/results/paper_v18/*_rows.csv.gz
+/results/paper_v18/audit_local.csv.gz
+/results/experiment3/bmv2/serial_v19/
+/*_review.zip
+/*.bundle

@@ -1,0 +1,144 @@
+#include <core.p4>
+#include <tna.p4>
+struct empty_header_t {}
+struct empty_metadata_t {}
+#include "util.p4"
+// Private test frames only. Epoch is floor(original timestamp / 10 seconds).
+header eth_t { bit<48> dst; bit<48> src; bit<16> kind; }
+header event_t {
+    bit<32> seq; bit<32> addr; bit<32> epoch;
+    bit<16> fid; bit<32> tick; bit<8> partial;
+    bit<8> op; bit<16> pk; bit<16> mx; bit<32> reserved_hi; bit<32> elapsed_us;
+    bit<16> sy; bit<16> ak; bit<16> fn;
+    bit<8> slot; bit<16> count; bit<8> result; bit<16> flow_slot; bit<32> until_tick;
+    bit<8> packets; bit<8> maximum; bit<8> duration; bit<8> iat;
+    bit<8> syn; bit<8> ack; bit<8> fin; bit<8> prediction; bit<8> alarm;
+}
+// Capture envelope, followed by the IPv4 and TCP base headers on data frames.
+header stamp_t { bit<64> now; bit<16> wire; }
+header ipbase_t { bit<72> prefix; bit<8> proto; bit<16> checksum; bit<32> src; bit<32> dst; }
+header tcpbase_t { bit<16> sport; bit<16> dport; bit<72> middle; bit<8> flags; bit<48> tail; }
+struct headers_t { eth_t eth; event_t ev; stamp_t stamp; ipbase_t ip; tcpbase_t tcp; }
+struct meta_t { bit<32> slot_mask; bit<1> initialized; }
+parser Parse(packet_in pkt, out headers_t h, out meta_t m, out ingress_intrinsic_metadata_t ig) {
+    TofinoIngressParser() native_parser;
+    state start { m.slot_mask=0; m.initialized=0; native_parser.apply(pkt,ig); transition ethernet; }
+    state ethernet {
+        pkt.extract(h.eth);
+        transition select(h.eth.kind) { 16w0x88b5: read_event; default: accept; }
+    }
+    state read_event {
+        pkt.extract(h.ev);
+        transition select(h.ev.op) {
+            2: ok;
+            3: ok;
+            
+            default: accept;
+        }
+    }
+    state ok { m.initialized=1; transition accept; }
+}
+control Classify(inout headers_t h, inout meta_t m, in ingress_intrinsic_metadata_t ig,
+    in ingress_intrinsic_metadata_from_parser_t fp,
+    inout ingress_intrinsic_metadata_for_deparser_t dp,
+    inout ingress_intrinsic_metadata_for_tm_t tm) {
+
+
+
+
+    Hash<bit<32>>(HashAlgorithm_t.CRC32) gate_hash;
+    bit<32> bucket; bit<32> delta; bit<32> previous_tag;
+    bit<32> previous_epoch; bit<16> previous_count; bit<16> carry;
+
+    Register<bit<32>,bit<32>>(256,32w0) source_addr;
+    RegisterAction<bit<32>,bit<32>,bit<32>>(source_addr) exchange_addr = {
+        void apply(inout bit<32> v,out bit<32> old) {
+            old=v;
+            if (h.ev.op==3) { v=h.ev.addr; }
+        }
+    };
+
+    Register<bit<32>,bit<32>>(256,32w0) source_epoch;
+    RegisterAction<bit<32>,bit<32>,bit<32>>(source_epoch) exchange_epoch = {
+        void apply(inout bit<32> v,out bit<32> old) {
+            old=v;
+            if (h.ev.op==3) { v=h.ev.epoch; }
+        }
+    };
+
+    Register<bit<16>,bit<32>>(256,16w0) source_count;
+    RegisterAction<bit<16>,bit<32>,bit<16>>(source_count) exchange_count = {
+        void apply(inout bit<16> v,out bit<16> old) {
+            old=v;
+            if (h.ev.op==3) { v=h.ev.count; }
+        }
+    };
+    action reset_decay() { carry=0; }
+    action decay_0() { carry=previous_count >> 0; }
+    action decay_1() { carry=previous_count >> 1; }
+    action decay_2() { carry=previous_count >> 2; }
+    action decay_3() { carry=previous_count >> 3; }
+    action decay_4() { carry=previous_count >> 4; }
+    action decay_5() { carry=previous_count >> 5; }
+    action decay_6() { carry=previous_count >> 6; }
+    action decay_7() { carry=previous_count >> 7; }
+    action decay_8() { carry=previous_count >> 8; }
+    action decay_9() { carry=previous_count >> 9; }
+    action decay_10() { carry=previous_count >> 10; }
+    action decay_11() { carry=previous_count >> 11; }
+    action decay_12() { carry=previous_count >> 12; }
+    action decay_13() { carry=previous_count >> 13; }
+    action decay_14() { carry=previous_count >> 14; }
+    action decay_15() { carry=previous_count >> 15; }
+    table decay {
+        key = { delta: exact; }
+        actions = { reset_decay; decay_0; decay_1; decay_2; decay_3; decay_4; decay_5; decay_6; decay_7; decay_8; decay_9; decay_10; decay_11; decay_12; decay_13; decay_14; decay_15; }
+        size=16;
+        const default_action=reset_decay();
+        const entries = {
+            0: decay_0();
+            1: decay_1();
+            2: decay_2();
+            3: decay_3();
+            4: decay_4();
+            5: decay_5();
+            6: decay_6();
+            7: decay_7();
+            8: decay_8();
+            9: decay_9();
+            10: decay_10();
+            11: decay_11();
+            12: decay_12();
+            13: decay_13();
+            14: decay_14();
+            15: decay_15();
+        }
+    }
+
+    apply {
+        tm.bypass_egress=1; tm.ucast_egress_port=2;
+        if (fp.parser_err==0 && h.ev.isValid() && ig.ingress_port==1 && m.initialized==1) {
+                bucket=gate_hash.get({h.ev.addr});
+                bucket=bucket & 32w255;
+                h.ev.slot=bucket[7:0];
+                previous_tag=exchange_addr.execute(bucket);
+                previous_epoch=exchange_epoch.execute(bucket);
+                previous_count=exchange_count.execute(bucket);
+
+                if (h.ev.op==2) {
+                    delta=h.ev.epoch-previous_epoch;
+                    decay.apply();
+                    if (previous_tag!=h.ev.addr) { carry=0; }
+                    h.ev.count=carry |+| 16w1;
+
+                    if (h.ev.count>=2) { h.ev.result=1; } else { h.ev.result=0; }
+                }
+        } else { dp.drop_ctl=1; }
+    }
+}
+control Emit(packet_out pkt, inout headers_t h, in meta_t m,
+             in ingress_intrinsic_metadata_for_deparser_t dp) {
+    apply { pkt.emit(h.eth); pkt.emit(h.ev); }
+}
+Pipeline(Parse(),Classify(),Emit(),EmptyEgressParser(),EmptyEgress(),EmptyEgressDeparser()) pipe;
+Switch(pipe) main;

@@ -1,0 +1,7 @@
+module,status,rc,SRAM_units,TCAM_units,MapRAM_units,memory_stage_indices
+off_dual,PASS,0,46,7,26,0|1|2|3|5|6|7
+on_dual,FAIL,2,NA,NA,NA,NA
+off_wide,PASS,0,45,7,26,0|1|2|3|4|5|6|7
+on_wide,PASS,0,55,7,32,0|1|2|3|4|5|6|7|9
+off_ideal,PASS,0,51,7,32,0|1|2|3|4|5|6|7
+on_ideal,PASS,0,61,7,38,0|1|2|3|4|5|6|7|9

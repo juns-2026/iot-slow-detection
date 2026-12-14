@@ -1,44 +1,57 @@
-# IoT 网关慢速与低量攻击检测
+# 物联网慢速与低量攻击检测
 
-## 实验一：数据准备
+[**V18 实验汇总**](records/paper_v18_findings.md) · [实验索引](records/experiment_index.md) · [复现指南](records/reproduce_v18.md) · [Tofino 资源表](results/experiment3/tofino/tna_v18_DaQayr/summary.csv)
 
-使用 CICIoT2023 的六份原始 PCAP，按时间段切分训练集和测试集。
-在每个时间段内，按源 IP、源端口、目的 IP、目的端口和协议聚合单向流。
-类别取自抓包场景；样本数表示该场景提取出的单向流数。
+本项目面向物联网流量汇聚的边缘交换机。以 SlowLoris 为例，当交换机只能同时跟踪有限数量的 TCP 流时，利用同一来源近期的连接活动选择跟踪对象，能减少多少误报，又会漏掉多少攻击告警？
 
-共得到 2,745,591 条样本，其中训练集 2,192,693 条，测试集 552,898 条。
-各场景的训练和测试样本数见 results/scenario_flow_features/all/sample_counts.csv。
+**论文采用 V18 的 p4 配置。** 在相同分类器、2,048 个流槽和 4,096 组双路目录下，开启按源准入后，正常误报从 36 条降至 10 条，减少 **72.22%**。SlowLoris 候选平均告警率从 99.705% 降至 99.570%，下降 **0.135 个百分点**。
 
-## 数据与复现
+## 三种方法在共同样本上的表现
 
-数据来源：https://www.unb.ca/cic/datasets/iotdataset-2023.html
+| 测试组 | 共同流数 / 原流数 | 覆盖率 | A 单流决策树 | B 简化 HorusEye | V18 |
+|---|---:|---:|---:|---:|---:|
+| 正常误报率 | 3,438 / 32,565 | 10.56% | 84.061% | 53.316% | **0.291%** |
+| 背景候选告警率 | 779 / 7,602 | 10.25% | 76.893% | 74.069% | **1.540%** |
+| SlowLoris 候选告警率 | 23,516 / 24,015 | 97.92% | 100.000% | 96.721% | **99.570%** |
 
-以下路径均以仓库根目录为起点。运行环境需要 Python、Scapy、dpkt 1.9.8、
-pandas、NumPy、scikit-learn 和 tshark。
+三者沿用相同测试时段，按方向五元组取交集。V18 需要观测到初始 SYN，未覆盖的流不计入分母，准入被拒的可观测流计为未告警。B 将任一关联突发的告警映射到对应流。背景候选未逐流确认为正常。
 
-1. 将 BenignTraffic.pcap、DictionaryBruteForce.pcap、Recon-PortScan.pcap、
-   DDoS-SlowLoris.pcap、DDoS-SYN_Flood.pcap 和 DDoS-UDP_Flood.pcap
-   放入 data/cic_iot_2023/raw/pcap/。
-2. 运行 `python scripts/extract_scenario_flows.py --all`。
-   脚本读取 records/pcap_time_split_draft.csv，生成逐流数据库和六类样本数统计表。
-3. 将官方带标签的 Merged01.csv 至 Merged05.csv 放入
-   data/cic_iot_2023/raw/csv_merged/，运行 `python scripts/check_official_iat.py`
-   可复现官方 CSV 的 IAT 单特征检查。前三份训练，后两份测试。
+**读表时请注意样本选择。** A 在全量正常流上的误报率为 11.14%。共同子集仅占正常流的 10.56%，却集中了 A 的 79.64% 误报。三方训练任务和观察时长也有差异。评估准入机制本身请看下表中的 n4 与 p4。
 
-## 结果与核对记录
+[三方对比图](results/paper_v18/three_way.png) · [逐流汇总](results/paper_v18/three_way.csv) · [分母与覆盖率](results/paper_v18/coverage.csv) · [全量和子集](results/paper_v18/scope/scope.csv) · [混淆矩阵](results/paper_v18/matrices.png)
 
-| 内容 | 仓库路径 |
-|---|---|
-| 六类样本数统计表 | results/scenario_flow_features/all/sample_counts.csv |
-| 训练、测试时间段及帧数 | records/pcap_time_split_draft.csv |
-| 特征名称、含义及数据面计算方法 | records/flow_feature_guide.md |
-| 官方 CSV 的 IAT 单特征结果 | records/official_iat_only_check_v2.txt |
-| 原始抓包与数据库的帧长、TCP 标志计数抽查 | records/tcp_feature_spotcheck.txt |
+## 有限状态下的检测与资源开销
 
-<!-- reviewed-flow-labels:start -->
-## 实验一 · 修正后的样本与标签
+V18 按源更新计数，以双路目录定位流，用位图管理空闲槽。观测到 RST 或双向 FIN 后可提前回收状态。下表固定 2,048 个流槽和相同回收策略。三项存储上限取自 [V17 packed 编译结果](results/experiment3/tofino/tna_v17_ZYuKiM/summary.csv)，依次为 54、8、26 个单元。
 
-六份 PCAP 在原时间划分下共提取 2,745,591 条单向流。正常类沿用正常抓包中的流；五个攻击场景按抓包时间段、发送设备、流方向及已核对目标筛选候选攻击流。修正后训练集纳入 1,582,176 条，测试集纳入 477,927 条。其余 685,488 条保留在原数据库中，排除在本次有标签评估之外。
+| 配置 | 准入 | 目录组数 | SRAM / TCAM / MapRAM | 正常误报 | 背景告警 | SlowLoris 告警率 |
+|---|---|---:|---:|---:|---:|---:|
+| [n4](p4/tofino/v18/n4.p4) | 关闭 | 4,096 | 46 / 8 / 22 | 36 | 19 | 99.705% |
+| [n8](p4/tofino/v18/n8.p4) | 关闭 | 8,192 | 48 / 8 / 24 | 36 | 19 | 99.881% |
+| [p4](p4/tofino/v18/p4.p4) | 开启 | 4,096 | 54 / 8 / 26 | 10 | 12 | 99.570% |
 
-[修正前后各类别样本数](results/scenario_flow_features/all/sample_counts_reviewed.csv)中的 `original_flows`、`included_flows`、`excluded_flows` 分别表示原场景流数、评估纳入数和排除数。原始提取统计保存在同目录的 `sample_counts.csv`。标签依据和适用范围见[单向流特征说明](records/flow_feature_guide.md)。
-<!-- reviewed-flow-labels:end -->
+- **固定目录**，p4 比 n4 多用 8 个 SRAM 和 4 个 MapRAM 单元。对照见[准入消融](results/paper_v18/scope/effects.csv)。
+- **相同预算上限**，p4 与扩大目录的 n8 相比，少 26 条正常误报和 7 条背景告警，候选告警率低 0.312 个百分点。n16 用了 28 个 MapRAM 单元，超出上限。差值按未舍入数据计算。
+
+[各配置告警率](results/experiment3/budget_v18/rates.csv) · [逐次回放](results/experiment3/budget_v18/per_seed.csv) · [分级资源](results/experiment3/tofino/tna_v18_DaQayr/p4_stages.csv)
+
+## 实验与代码导航
+
+| 阶段 | 研究内容 | 入口 |
+|---|---|---|
+| 实验一 | 时间切分、单向流提取和标签审核 | [切分表](records/pcap_time_split_draft.csv) · [审核统计](results/scenario_flow_features/all/sample_counts_reviewed.csv) |
+| 实验二 | 单流分类与双特征突发检测 | [基线 A](records/experiment2_baseline_a_review.md) · [基线 B](records/experiment2_horuseye_two_feature_review.md) |
+| 实验三 | 状态分配、资源预算和准入消融 | [Python 回放](scripts/replay_tna_v18.py) · [TNA 实现](p4/tofino/v18/p4.p4) · [配置说明](records/tna_v18.md) |
+| 功能验证 | V19 按外部调度串行检查目录与位图 | [BMv2 实现](p4/bmv2/serial_v19.p4) · [验证范围](records/serial_v19.md) |
+
+告警率来自离线回放，取相同流量的 10 次编号映射均值。测试集在开发期多次使用，结果属于探索性比较。Tofino 资源来自编译器报告。V19 未运行联合分类器，尚未验证硬件吞吐量或并发正确性。
+
+## 快速复核
+
+在仓库根目录使用 Python 3.10 或以上版本执行以下命令。只读取已提交的结果，无需原始 PCAP、Docker 或 P4 编译器。
+
+```bash
+python3 scripts/check_release18.py
+```
+
+[从已有轨迹重新回放、从原始数据重建和编译步骤](records/reproduce_v18.md)

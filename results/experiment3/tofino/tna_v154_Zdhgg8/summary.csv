@@ -1,0 +1,2 @@
+module,status,rc,SRAM_units,TCAM_units,MapRAM_units,memory_stage_indices
+bitmap,PASS,0,14,1,8,1|2|3|4
