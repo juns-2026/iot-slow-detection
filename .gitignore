@@ -18,3 +18,12 @@ __pycache__/
 /results/experiment3/bmv2/serial_v19/
 /*_review.zip
 /*.bundle
+
+# 本地抓包派生明细、构建产物与迁移包
+/*.zip
+/results/horuseye/batch/
+/results/horuseye/pilot/*_packets.psv
+/results/horuseye/pilot/*_decoded.csv
+/results/experiment3/bmv2/*/case*.bin
+/results/experiment3/bmv2/*/source.json
+/records/*_frames.tsv

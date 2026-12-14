@@ -156,3 +156,87 @@
 ### 实验三 · 固定目录下的容量对照
 
 [五档容量图、数据与复现说明](gate_capacity_v13.md)
+
+
+### 实验三 · TNA v14
+
+[固定 1536 槽的双路目录与扩容对照](tna_v14.md) · 结果见 `results/experiment3/tofino/tna_v14_*/summary.csv`。
+
+
+### 实验三 · TNA v14r
+
+[双路目录寄存器访问重试](tna_v14r.md) · 结果见 `results/experiment3/tofino/tna_v14r_*/summary.csv`。
+
+
+### 实验三 · TNA v14i
+
+[显式初始化复核](tna_v14i.md) · 结果见 `results/experiment3/tofino/tna_v14i_*/summary.csv`。
+
+
+### 实验三 · V15 关闭事件核查
+
+[方法说明](close_audit_v15.md) · 结果见 results/experiment3/close_v15_*/summary.csv
+
+
+### 实验三 · TNA v14t
+
+[显式表读写复核](tna_v14t.md) · 结果见 `results/experiment3/tofino/tna_v14t_*/summary.csv`。
+
+### 实验三 · [提前回收与重新评分](close_score_v15.md)
+
+
+### 实验三 · TNA v14u
+
+[双路目录显式读写表项](tna_v14u.md) · 结果见 `results/experiment3/tofino/tna_v14u_*/summary.csv`。
+
+
+### 实验三 · TNA v151
+
+[单组位图与双路默认值检查](tna_v151.md) · 结果见 `results/experiment3/tofino/tna_v151_*/summary.csv`。
+
+
+### 实验三 · TNA v152
+
+[单组位图槽号分步编码](tna_v152.md) · 结果见 `results/experiment3/tofino/tna_v152_*/summary.csv`。
+
+
+### 实验三 · TNA v153
+
+[位图掩码初始化与命中保护](tna_v153.md) · 结果见 `results/experiment3/tofino/tna_v153_*/summary.csv`。
+
+
+### 实验三 · TNA v154
+
+[双路目录与位图串行联编](tna_v154.md) · 结果见 `results/experiment3/tofino/tna_v154_*/summary.csv`。
+
+
+### 实验三 · TNA v16
+
+[源计数器压缩对照](tna_v16.md) · 结果见 `results/experiment3/tofino/tna_v16_*/summary.csv`。
+
+
+### 实验三 · TNA v161
+
+[源计数器压缩对照（门槛查表）](tna_v161.md) · 结果见 `results/experiment3/tofino/tna_v161_*/summary.csv`。
+
+
+### 实验三 · TNA v17
+
+[位图、目录、源计数及分类器联合编译](tna_v17.md) · 结果见 `results/experiment3/tofino/tna_v17_*/summary.csv`。
+
+
+### 实验三 · TNA v18
+
+[三项存储预算对照](tna_v18.md) · 结果见 `results/experiment3/tofino/tna_v18_*/summary.csv`。
+
+- [实验三 · BMv2 2048 槽位图与目录串行回放](serial_v19.md)
+
+- [论文冻结版本、混淆矩阵与共同样本对照](paper_v18.md)
+
+- [冻结 V18 的样本覆盖、观察时间与准入消融](scope18.md)
+
+## 补充核查与原始日志
+
+- [V15 占用](experiment3_close_audit_v15.log) · [重新评分](experiment3_close_score_v15.log) · [联合回放](experiment3_joint_close_v15.log) · [汇总](../results/experiment3/joint_close_v15/summary.csv)
+- [位图回放](experiment3_slot_bitmap_v151.log) · [串行核查](../results/experiment3/serial_v154/checked.csv) · [V19 实际回放日志](experiment3_serial_v19.log)
+- [分源核查](source_audit18.md) · [虚拟机 271 项文件校验值](vm_source_sha256.txt)

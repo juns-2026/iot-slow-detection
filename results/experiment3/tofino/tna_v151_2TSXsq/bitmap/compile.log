@@ -1,0 +1,57 @@
+util.p4(45): [--Wwarn=unused] warning: parser 'TofinoEgressParser' is unused
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Wwarn=unused] warning: control 'BypassEgress' is unused
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+util.p4(45): [--Winfo=removed] info: removing parser 'TofinoEgressParser'
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Winfo=removed] info: removing control 'BypassEgress'
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+bitmap.p4(67): [--Wwarn=uninitialized-use] warning: mask may be uninitialized
+        void apply(inout bit<32> v,out bit<32> old) { old=v; v=v & mask; }
+                                                                   ^^^^
+bitmap.p4(70): [--Wwarn=uninitialized-use] warning: mask may be uninitialized
+        void apply(inout bit<32> v,out bit<32> old) { old=v; v=v | mask; }
+                                                                   ^^^^
+error: This program violates action constraints imposed by Tofino.
+
+bitmap.p4(145):
+    action choose(bit<5> b) { h.ev.flow_slot=6w0 ++ idx[4:0] ++ b; h.ev.result=0; }
+           ^^^^^^
+
+  PHV allocation requires the following field slices to be packed together, because of the structure of header ingress::h.ev
+	ingress::h.ev.flow_slot[4:0]
+	ingress::h.ev.flow_slot[9:5]
+	ingress::h.ev.flow_slot[15:10]
+
+  Action Classify.choose must be rewritten, because it requires too many sources.
+	Source 1 is action data/constant, which write(s) the following field slices:
+	  ingress::h.ev.flow_slot[4:0], written by action data
+	  ingress::h.ev.flow_slot[15:10], written by constant 0x0
+	Source 2 contains the following fields:
+	  ingress::idx_0[4:0] @ bits 0-4
+  Slices of source 2 are not allocated at the same offsets within the container as the destination slices.
+  Tofino does not support action data/constant with rotated PHV source at the same time.
+
+  However, Tofino supports only one PHV source, when action data/constant is present.
+  Rewrite action Classify.choose to use at most 2 PHV sources (and no action data/constant source) or 1 PHV source (if action data/constant is necessary).
+
+
+error: PHV allocation was not successful
+5 field slices remain unallocated
+
+The following fields were not allocated: 
+    ingress::h.ev.flow_slot<16b>[4:0]
+    ingress::h.ev.flow_slot<16b>[9:5]
+    ingress::idx_0<8b>[4:0]
+    ingress::h.ev.flow_slot<16b>[15:10]
+    ingress::idx_0<8b>[7:5]
+
+
+
+2 errors, 4 warnings generated.
+
+Skipping assembler, assembly file is empty

@@ -1,0 +1,19 @@
+util.p4(45): [--Wwarn=unused] warning: parser 'TofinoEgressParser' is unused
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Wwarn=unused] warning: control 'BypassEgress' is unused
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+util.p4(45): [--Winfo=removed] info: removing parser 'TofinoEgressParser'
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Winfo=removed] info: removing control 'BypassEgress'
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+full.p4(134): error: : condition expression too complex
+                    if (h.ev.count>=2) { h.ev.result=1; } else { h.ev.result=0; }
+                        ^^^^^^^^^^
+
+1 error, 2 warnings generated.
+
+Skipping assembler, assembly file is empty

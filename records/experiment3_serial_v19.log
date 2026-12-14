@@ -1,0 +1,34 @@
+normal Counter({'n': 3438, 'gate_denied': 1986, 'admitted': 1452, 'alerts': 10})
+background Counter({'n': 779, 'gate_denied': 450, 'admitted': 329, 'alerts': 12})
+candidate Counter({'n': 23516, 'admitted': 23444, 'alerts': 23422, 'collision': 39, 'gate_denied': 33})
+V18 seed 0 matched [21721, 222979, 9191, 4165] 258056
+P4 编译通过，开始隔离回放
+case 0 10000 / 21721
+case 0 20000 / 21721
+PASS case 0 21721
+case 1 10000 / 222979
+case 1 20000 / 222979
+case 1 30000 / 222979
+case 1 40000 / 222979
+case 1 50000 / 222979
+case 1 60000 / 222979
+case 1 70000 / 222979
+case 1 80000 / 222979
+case 1 90000 / 222979
+case 1 100000 / 222979
+case 1 110000 / 222979
+case 1 120000 / 222979
+case 1 130000 / 222979
+case 1 140000 / 222979
+case 1 150000 / 222979
+case 1 160000 / 222979
+case 1 170000 / 222979
+case 1 180000 / 222979
+case 1 190000 / 222979
+case 1 200000 / 222979
+case 1 210000 / 222979
+case 1 220000 / 222979
+PASS case 1 222979
+PASS case 2 9191
+PASS case 3 4165
+PASS serial directory and bitmap vectors

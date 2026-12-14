@@ -1,0 +1,24 @@
+util.p4(45): [--Wwarn=unused] warning: parser 'TofinoEgressParser' is unused
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Wwarn=unused] warning: control 'BypassEgress' is unused
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+util.p4(45): [--Winfo=removed] info: removing parser 'TofinoEgressParser'
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Winfo=removed] info: removing control 'BypassEgress'
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+on_dual.p4(498): warning: No size defined for table 'step_elapsed', setting default size to 512
+    table step_elapsed {
+          ^^^^^^^^^^^^
+on_dual.p4(510): warning: No size defined for table 'step_diff', setting default size to 512
+    table step_diff {
+          ^^^^^^^^^
+error: Table placement was not able to allocate tbl_on_dual637, tbl_on_dual656 in the same stage along with Register Classify.fifo_dir_time
+
+
+1 error, 4 warnings generated.
+
+Skipping assembler, assembly file is empty

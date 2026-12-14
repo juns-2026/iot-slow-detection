@@ -1,0 +1,34 @@
+util.p4(45): [--Wwarn=unused] warning: parser 'TofinoEgressParser' is unused
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Wwarn=unused] warning: control 'BypassEgress' is unused
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+util.p4(45): [--Winfo=removed] info: removing parser 'TofinoEgressParser'
+parser TofinoEgressParser(
+       ^^^^^^^^^^^^^^^^^^
+util.p4(55): [--Winfo=removed] info: removing control 'BypassEgress'
+control BypassEgress(inout ingress_intrinsic_metadata_for_tm_t ig_tm_md) {
+        ^^^^^^^^^^^^
+on_tables.p4(498): warning: No size defined for table 'step_elapsed', setting default size to 512
+    table step_elapsed {
+          ^^^^^^^^^^^^
+on_tables.p4(510): warning: No size defined for table 'step_diff', setting default size to 512
+    table step_diff {
+          ^^^^^^^^^
+on_tables.p4(615): [--Werror=target-error] error: Cannot specify read_dir_time as the default action, as it requires the hash distribution unit.
+    action read_dir_time() { end_a=get_dir_time.execute(dir_index); }
+           ^^^^^^^^^^^^^
+on_tables.p4(624): [--Werror=target-error] error: Cannot specify read_dir_slot as the default action, as it requires the hash distribution unit.
+    action read_dir_slot() { word_a=get_dir_slot.execute(dir_index); }
+           ^^^^^^^^^^^^^
+on_tables.p4(633): [--Werror=target-error] error: Cannot specify read_dir_time_b as the default action, as it requires the hash distribution unit.
+    action read_dir_time_b() { end_b=get_dir_time_b.execute(dir_index); }
+           ^^^^^^^^^^^^^^^
+on_tables.p4(642): [--Werror=target-error] error: Cannot specify read_dir_slot_b as the default action, as it requires the hash distribution unit.
+    action read_dir_slot_b() { word_b=get_dir_slot_b.execute(dir_index); }
+           ^^^^^^^^^^^^^^^
+
+4 errors, 4 warnings generated.
+
+Skipping assembler, assembly file is empty

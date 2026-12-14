@@ -54,5 +54,15 @@ bash scripts/run_scope18.sh
 ## 4. 数据面验证
 
 - **Tofino** 使用已配置的 p4studio-build 容器，容器内需有 /root/setup-open-p4studio.bash 和 bf-p4c。启动容器后运行 `bash scripts/run_tna_v18.sh`。原编译器为 1.2.5.17。[编译结果](../results/experiment3/tofino/tna_v18_DaQayr/summary.csv)按流水级累加资源单元。n16 编译成功但 MapRAM 超预算。
-- **BMv2** 在具备 p4c-bm2-ss、simple_switch、Linux 网络命名空间及 sudo 权限的环境运行 `bash scripts/run_serial_v19.sh`。本次原实验终端记录四组均通过。仓库提供向量生成器与校验程序，未收录原始 V19 终端日志。
+- **BMv2** 在具备 p4c-bm2-ss、simple_switch、Linux 网络命名空间及 sudo 权限的环境运行 `bash scripts/run_serial_v19.sh`。本次原实验终端记录四组均通过。仓库提供向量生成器、校验程序和[原始运行日志](experiment3_serial_v19.log)。
 - **结论边界** V18 的告警来自离线模拟。V19 依赖外部串行调度，只检查状态操作。上述实验尚未验证完整并发检测、硬件吞吐或线上误报率。
+
+## 5. 核对归档材料
+
+以下命令分别检查虚拟机归档时的 271 份源码与配置、已归档的 V18 编译上下文、固定配置下的逐源变化。最后一步需要 pandas，会重新生成分源汇总表。虚拟机清单不包含后来新增的文档核查脚本。
+
+```bash
+sha256sum -c records/vm_source_sha256.txt
+python3 scripts/build_tna_v18.py results/experiment3/tofino/tna_v18_DaQayr
+python3 scripts/source_audit18.py
+```

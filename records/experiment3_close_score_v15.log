@@ -1,0 +1,19 @@
+内部验证复现通过 BenignTraffic.pcap 6440 [36, 36, 6, 6]
+内部验证复现通过 DDoS-SlowLoris.pcap 9916 [9885, 9885, 9870, 9870]
+case 1 BenignTraffic.pcap 3438
+case 2 DDoS-SlowLoris.pcap 22937
+case 3 DDoS-SlowLoris.pcap 1358
+ case     group policy  gate  slots allocator     n  admitted  gate_denied  capacity_denied  segment_busy_head_with_free  early  alerts  rate_pct  vote_added  vote_lost
+    2 candidate  fixed     1   1024      fifo 22466     19319           20             3127                            0      0   19296 85.889789           0          0
+    2 candidate  fixed     1   1024      pool 22466     19319           20             3127                            0      0   19296 85.889789           0          0
+    2 candidate    rst     1   1024      fifo 22466     20550           20             1896                         1911  19433   20528 91.373631           1          0
+    2 candidate    rst     1   1024      pool 22466     22446           20                0                            0  21261   22424 99.813051           1          0
+    2 candidate   both     1   1024      fifo 22466     20797           20             1649                         1657  19715   20775 92.473070           1          0
+    2 candidate   both     1   1024      pool 22466     22446           20                0                            0  21261   22424 99.813051           1          0
+    3 candidate  fixed     1   1024      fifo  1050      1021           13               16                            0      0    1021 97.238095           0          0
+    3 candidate  fixed     1   1024      pool  1050      1021           13               16                            0      0    1021 97.238095           0          0
+    3 candidate    rst     1   1024      fifo  1050      1021           13               16                            0      0    1021 97.238095           0          0
+    3 candidate    rst     1   1024      pool  1050      1021           13               16                            0      0    1021 97.238095           0          0
+    3 candidate   both     1   1024      fifo  1050      1021           13               16                            0      0    1021 97.238095           0          0
+    3 candidate   both     1   1024      pool  1050      1021           13               16                            0      0    1021 97.238095           0          0
+请回传 /home/p4/experiments/iot_slow_detection/experiment3_score_v15_7d0kkzo9_review.zip

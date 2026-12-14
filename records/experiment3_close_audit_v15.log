@@ -1,0 +1,27 @@
+BenignTraffic.pcap 1
+TCP 200000
+TCP 400000
+TCP 600000
+False fixed {'peak_slots': 76, 'allocations': 3438, 'repeat_syn': 1449, 'gate_denied_events': 0, 'rst_release': 0, 'fin_release': 0, 'mean_slots': 13.27591}
+False rst {'peak_slots': 71, 'allocations': 3439, 'repeat_syn': 1448, 'gate_denied_events': 0, 'rst_release': 597, 'fin_release': 0, 'mean_slots': 11.33789}
+False both {'peak_slots': 25, 'allocations': 3439, 'repeat_syn': 1448, 'gate_denied_events': 0, 'rst_release': 578, 'fin_release': 1703, 'mean_slots': 5.17584}
+True fixed {'peak_slots': 66, 'allocations': 1904, 'repeat_syn': 975, 'gate_denied_events': 2008, 'rst_release': 0, 'fin_release': 0, 'mean_slots': 7.31622}
+True rst {'peak_slots': 61, 'allocations': 1904, 'repeat_syn': 975, 'gate_denied_events': 2008, 'rst_release': 257, 'fin_release': 0, 'mean_slots': 6.52483}
+True both {'peak_slots': 25, 'allocations': 1904, 'repeat_syn': 975, 'gate_denied_events': 2008, 'rst_release': 249, 'fin_release': 830, 'mean_slots': 3.60618}
+DDoS-SlowLoris.pcap 1
+TCP 200000
+TCP 400000
+False fixed {'peak_slots': 1429, 'allocations': 22970, 'repeat_syn': 1101, 'gate_denied_events': 0, 'rst_release': 0, 'fin_release': 0, 'mean_slots': 355.05383}
+False rst {'peak_slots': 714, 'allocations': 22971, 'repeat_syn': 1100, 'gate_denied_events': 0, 'rst_release': 21338, 'fin_release': 0, 'mean_slots': 120.81581}
+False both {'peak_slots': 710, 'allocations': 22971, 'repeat_syn': 1100, 'gate_denied_events': 0, 'rst_release': 21306, 'fin_release': 282, 'mean_slots': 117.33941}
+True fixed {'peak_slots': 1422, 'allocations': 22679, 'repeat_syn': 1048, 'gate_denied_events': 344, 'rst_release': 0, 'fin_release': 0, 'mean_slots': 350.56083}
+True rst {'peak_slots': 710, 'allocations': 22680, 'repeat_syn': 1047, 'gate_denied_events': 344, 'rst_release': 21281, 'fin_release': 0, 'mean_slots': 117.08505}
+True both {'peak_slots': 709, 'allocations': 22680, 'repeat_syn': 1047, 'gate_denied_events': 344, 'rst_release': 21273, 'fin_release': 102, 'mean_slots': 115.90018}
+DDoS-SlowLoris.pcap 2
+False fixed {'peak_slots': 1062, 'allocations': 1466, 'repeat_syn': 182, 'gate_denied_events': 0, 'rst_release': 0, 'fin_release': 0, 'mean_slots': 53.39265}
+False rst {'peak_slots': 1061, 'allocations': 1466, 'repeat_syn': 182, 'gate_denied_events': 0, 'rst_release': 101, 'fin_release': 0, 'mean_slots': 50.20057}
+False both {'peak_slots': 1057, 'allocations': 1466, 'repeat_syn': 182, 'gate_denied_events': 0, 'rst_release': 39, 'fin_release': 217, 'mean_slots': 45.46309}
+True fixed {'peak_slots': 1043, 'allocations': 1316, 'repeat_syn': 149, 'gate_denied_events': 183, 'rst_release': 0, 'fin_release': 0, 'mean_slots': 48.04328}
+True rst {'peak_slots': 1043, 'allocations': 1316, 'repeat_syn': 149, 'gate_denied_events': 183, 'rst_release': 79, 'fin_release': 0, 'mean_slots': 45.59082}
+True both {'peak_slots': 1042, 'allocations': 1316, 'repeat_syn': 149, 'gate_denied_events': 183, 'rst_release': 19, 'fin_release': 133, 'mean_slots': 43.65283}
+请回传 /home/p4/experiments/iot_slow_detection/experiment3_close_v15_e5l8zikv_review.zip
